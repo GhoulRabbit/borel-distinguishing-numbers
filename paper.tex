@@ -1,0 +1,521 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ca}{2^\omega}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\Free}{\operatorname{Free}}
+\newcommand{\DB}{D_{\mathrm B}}
+\newcommand{\cont}{2^{\aleph_0}}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Graph}{\mathcal G}
+\newcommand{\e}{\mathrm e}
+\newcommand{\la}{\Lambda}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\word}[1]{\langle #1\rangle}
+\newcommand{\ball}{\mathrm B}
+\newcommand{\sset}{\mathcal S}
+\hypersetup{pdftitle={Borel distinguishing numbers and the cost of forgetting edge labels},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Borel distinguishing numbers and the cost\\ of forgetting edge labels\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+14 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+We construct a locally countable $F_\sigma$ graph with distinguishing number two and Borel distinguishing number $\cont$, resolving a problem of Bilge and Kaya. Its components are isomorphic vertex-transitive graphs of diameter two. For each probability measure two Borel colors suffice on an invariant conull set. For a single countable group acting on the free part of its $n$-shift, changing the generating set gives Borel distinguishing numbers $n$, $n+1$, $\aleph_0$ and $\cont$, all with ordinary distinguishing number two. For sofic groups with finite root stabilizer the answer is $n$ for a trivial stabilizer and $n+1$ otherwise. A separate counting argument measures how much of the edge labeling a distinguishing coloring must recover. For the standard free group of rank $r$ the number of colors is $n\exp(r\log r+O(r))$, uniformly in $n\ge2$.
+
+\section{How much information must a coloring carry?}
+
+Mark a single vertex on a two-sided path. No nonzero translation preserves the mark, yet reflection about it does. Erasing the direction of the path has created one ambiguity. On a regular tree the corresponding choice of branches recurs beyond each edge. How many colors does it cost to recover all these choices? We first examine a graph at the other extreme. It has diameter two in each component, but an obstruction to Borel coloring occurs inside every nonempty open set.
+
+A coloring of a graph $G$ is \emph{distinguishing} if the identity is the only color-preserving automorphism. Colors on adjacent vertices may coincide. In particular, each colored component must be rigid, and two different components must never become isomorphic as colored graphs. Write $D(G)$ for the least size of the palette. For a Borel graph on a standard Borel space, $\DB(G)$ is the corresponding minimum over Borel maps to standard Borel palettes. We allow all graph automorphisms in both definitions. On a locally countable graph, it suffices to test Borel automorphisms \cite[Proposition~1]{bk}.
+
+Bilge and Kaya \cite[\S6]{bk} exhibited several separations and singled out the missing case of finite $D$ and uncountable $\DB$. They suggested the shift graph of the free group on two generators. Chen and Zou \cite[Theorem~1.4]{cz} proved finiteness for every finite generating set and finite alphabet. Our first result gives the missing separation and identifies a precise boundary for local finiteness.
+
+\begin{theorem}\label{t:gap}
+There is a locally countable $F_\sigma$ graph $G$ on Cantor space whose components are isomorphic vertex-transitive graphs of diameter two, with
+\[
+              D(G)=2,\qquad \DB(G)=\cont .
+\]
+Its connectedness relation is eventual equality. No countable coloring with the Baire property is distinguishing. For each Borel probability measure there is an invariant conull Borel set on which the induced graph has a distinguishing Borel two-coloring.
+
+Every locally finite Borel graph with countable $D$ has countable $\DB$.
+\end{theorem}
+
+Here and below \emph{countable} includes finite, and invariance refers to unions of connected components. The category obstruction comes from a supply of automorphisms supported in small cylinders. The difficulty is to retain enough structure for a two-coloring to break all of them at once. We superimpose a partition into cliques on a nested sequence of binary partitions. Both structures can be recovered from adjacency. We also show that an aperiodic countable Borel equivalence relation is smooth precisely when none of its graphings exhibits this separation.
+
+The shift question in \cite[\S6]{bk} asks for the dependence on the marked group. Let $\Gam$ be a countably infinite group, $S$ a symmetric generating set omitting the identity $e$, and $n\ge2$ an integer, identified with $\{0,\ldots,n-1\}$. Write $\Graph_n(\Gam,S)$ for the graph on the free part of the shift $\Gam\curvearrowright n^\Gam$, with edges $x\sim s\cdot x$ for $s\in S$. We use
+\[
+ (g\cdot x)(h)=x(g^{-1}h),\qquad
+ K=\Aut(\Cay(\Gam,S))_e ,
+\]
+where $\Cay(\Gam,S)$ has edges $g\sim gs$. We call $K$ the root stabilizer. The free part $\Free(n^\Gam)$ consists of those $x$ for which only $e$ fixes $x$. All edge labels and orientations are forgotten.
+
+\begin{theorem}\label{t:four}
+Let $\Gam=(\bigoplus_{\N}\mathbf Z/2\mathbf Z)* F_\infty$, where $F_\infty$ is the free group of countably infinite rank. There are four generating sets of $\Gam$ for which, respectively,
+\[
+ \DB(\Graph_n(\Gam,S))=n,\quad n+1,\quad \aleph_0,\quad \cont
+\]
+for every $n\ge2$. In each case $D(\Graph_n(\Gam,S))=2$.
+\end{theorem}
+
+Even the orbit equivalence relation is fixed here. All four examples can be chosen with components of diameter two. To obtain the finite values we prove the following formula. No finiteness assumption on $S$ is needed.
+
+\begin{theorem}\label{t:finite}
+If $\Gam$ is sofic and $K$ is finite, then
+\[
+          \DB(\Graph_n(\Gam,S))=n+\mathbf 1_{\{K\ne1\}} .
+\]
+For every sofic $\Gam$ the right side is a lower bound, with arbitrary $K$. For every finite $K$ it is an upper bound, with arbitrary $\Gam$.
+\end{theorem}
+
+Chen and Zou \cite[Theorems~1.2 and 1.3]{cz} proved the lower bound for finitely generated amenable groups and the upper bound for the usual grids. The case of a trivial stabilizer in the upper bound is their Corollary~3.3. Our finite pattern records a coordinate system for the entire component. We pay for the pattern by using one extra symbol at a finite number of well-separated sites.
+
+When $K$ is infinite the price can grow rapidly. Write $S_r$ for the standard symmetric generating set of the free group $F_r$ and set $d=2r$.
+
+\begin{theorem}\label{t:tree}
+For $r\ge2$,
+\[
+ \max\left\{n+1,\left\lceil n\frac{d!}{d^{d/2}}\right\rceil\right\}
+ \ \le\ \DB(\Graph_n(F_r,S_r))\ \le\ (2r^2-1)2^{r-1}r!(n+1).
+\]
+Consequently $\log(\DB(\Graph_n(F_r,S_r))/n)=r\log r+O(r)$, with an absolute error constant.
+\end{theorem}
+
+For $F_2$ the bounds are $\lceil3n/2\rceil$ and $28(n+1)$. The exact value remains open. The previous general upper bound was $n(d^2+1)^{d+1}$ \cite[Theorem~1.4]{cz}. In the lower bound the factor $d!/d^{d/2}$ arises by counting the ways to put directions and generator names back on a typical finite graph. A local inverse to a Borel coloring has to recover these names as well as the original letters. Sections~\ref{s:marker}--\ref{s:tree} develop the two coding arguments. Section~\ref{s:mark} combines them with the Cantor-space construction to prove Theorem~\ref{t:four}.
+
+
+\section{A graph with two recoverable partitions}\label{s:cant}
+
+Write a point of $X=\Ca\times\Ca$ as $x=(s,t)$ and read its bits in the order
+\[
+                  s_0,t_0,s_1,t_1,\ldots .
+\]
+Let $E$ be eventual equality in this order. Inside an $E$-class join two distinct points if they have the same $s$ or if their first differing bit is an $s$-bit. There are no edges between classes. Write $G$ for this graph.
+
+For example, two points that first differ at $t_0$ would normally be separated. They are joined exactly when their entire $s$-sequences agree. These extra edges turn each $s$-fiber in the class into a clique. They will allow us to count red vertices in a fiber even after the original coordinates have been erased.
+
+The relation $E$ is a countable union of closed relations. The first-difference tests are open and equality of $s$ is closed, so $G$ is $F_\sigma$. Each class is countable. Points with opposite $s_0$ are adjacent. Points with the same $s_0$ have a common neighbor with the other value of $s_0$, and some such pairs are nonadjacent. The components therefore have diameter two. Bitwise addition modulo two by arbitrary pairs of sequences gives isomorphisms between components. Finite changes of this form act transitively on each component. In particular the ordinary distinguishing number is at least two.
+
+\subsection{Reading the coordinates up to permutation}
+
+In a component $C$ call the trace of a cylinder of length $m$ a \emph{level-$m$ cell}. Every finite word occurs, and every cell contains infinitely many different $s$-sequences. Throughout, knowing a partition means knowing which pairs belong to the same part. A graph isomorphism may permute the parts.
+
+\begin{lemma}\label{l:cell}
+Every isomorphism between components preserves the partition into level-$m$ cells for each $m$, and the partition into $s$-fibers.
+\end{lemma}
+
+\begin{proof}
+Every cell contains an independent triple. Indeed, beyond its prefix, keep the $s$-bits fixed through two fresh pairs and use three different words on the two $t$-bits. Give the three points different $s$-tails by finite changes farther on. Their first differences are at $t$-bits and the added clique edges do not join them.
+
+Suppose a level-$2j$ cell $U$ is known, starting with $U=C$. The complement of $G[U]$ has exactly two components, according to $s_j$. There is no complement edge between them. Within a fixed $s_j$, opposite values of $t_j$ give a complement edge whenever the two $s$-sequences differ. Any two vertices on the same side of this last split can thus be joined through a vertex on the other side, with $s$ different from both. There are also edges across the split. This recovers each level-$(2j+1)$ cell $V$.
+
+For $x,y\in V$, consider their common neighbors \emph{in $V$}. We claim that
+\[
+ t_j(x)=t_j(y)\quad\Longleftrightarrow\quad
+ G[N_V(x)\cap N_V(y)]\text{ contains an independent triple}.
+\]
+If the two $t_j$-bits differ, each common neighbor faces one of the two points across that split. Its $s$ must agree with that point's $s$. Thus two cliques cover the common neighborhood.
+
+If the two $t_j$-bits agree, stay in their common child. When $s_{j+1}$ agrees as well, the entire opposite $s_{j+1}$-child consists of common neighbors. If $s_{j+1}$ differs, follow $x$ through $t_{j+1}$ and take the opposite value from $x$ at $s_{j+2}$. The resulting cell is adjacent to $x$ at the later split and to $y$ at the earlier one. In both cases the cell supplies the required triple.
+
+This recovers level $2j+2$ and completes the induction. For distinct points, equality of $s$ is now equivalent to adjacency together with a first difference at a $t$-bit. Both conditions have been recovered.
+\end{proof}
+
+The lemma also shows that any nonidentity automorphism moves infinitely many points. A point moved to a different cell takes its entire cell with it.
+
+\subsection{Two colors with choice}
+
+\begin{proposition}\label{p:red}
+A disjoint union of any positive number, at most $\cont$, of copies of $C$ has distinguishing number two. The same holds for copies of a level-one cell equipped with its induced graph, provided the copies are required to be permuted as blocks.
+\end{proposition}
+
+\begin{proof}
+Assign different infinite subsets of $\{3,4,\ldots\}$ to the copies. In each copy assign its numbers bijectively to the $s$-fibers. The fiber assigned $k$ will have exactly $k$ red points. Choose one of them as its anchor. Put the other $k-1$ in the opposite $t_0$-half. All remaining points are blue.
+
+Choose the anchors so that every nonempty cell contains one. Enumerate the finite prefixes meeting the copy and at each step use a fresh fiber meeting the prescribed prefix. Then take arbitrary anchors in the unused fibers. Each choice is possible by finite changes.
+
+The set of red counts identifies the copy. Within it, a red count identifies a fiber, and the unique red point alone on its side of the $t_0$-split identifies its anchor. Hence all anchors are fixed. Every cell is then fixed setwise, and the cells separate points. For a level-one cell the proof of Lemma~\ref{l:cell} starts directly with $V$ at $j=0$, so the argument is unchanged.
+\end{proof}
+
+\subsection{The category obstruction}
+
+Let $c$ have countably many colors, each with the Baire property. Some color is comeager in a nonempty cylinder $U$. Its exceptional set in $U$ is meager in $X$. The saturation of this exception under $E$ is meager too, since it is the union of countably many translates by finite bit changes. Choose a class $C$ meeting $U$ outside this saturation. Then all of $C\cap U$ has the same color.
+
+On $C\cap U$ flip one $t$-bit beyond the prefix of $U$ and fix every other point. Within the cylinder the flip preserves first differences and $s$-equality. For a pair crossing its boundary, the first difference occurs in the prefix, and neither $s$ changes. This is a nonidentity color-preserving automorphism, Borel even when $c$ is not. Thus no countable Borel palette works. The identity map into $X$ distinguishes, and every uncountable standard Borel space has size $\cont$.
+
+\subsection{Two colors for each probability measure}
+
+The preceding proof rules out any Borel attempt to choose the anchors everywhere. For a given probability measure we can instead record a finite prefix in the depth of a cylinder. The depth will be readable in the abstract graph. Its contents will specify a cell to be fixed.
+
+Fix a Borel probability $\mu$ on $X$ and write $\lambda$ for its first marginal. Partition the $s$-coordinates into successive intervals $I_i$ of length $i+1$ for $i\ge0$. On $I_i$ choose a word $w_i$ of least $\lambda$-probability. Then
+\[
+ \sum_i \lambda\{s:s\res I_i=w_i\}\le \sum_i 2^{-i-1}=1.
+\]
+Call $s$ good if it has only finitely many matches. The good set is Borel, invariant under finite changes and conull by the first Borel--Cantelli lemma. No independence is used.
+
+Assign to the indices $i$ pairs $(m_i,q_i)$ with $m_i\ge1$ and $q_i\in 2^{m_i}$, so that each pair occurs infinitely often. Fix an injective integer code $L(m,p,q)\ge m+1$ for triples with $p,q\in2^m$, $m\ge1$, reserving the value 1. For a good $s$ with last match at $i$, set
+\[
+       m=m_i,\quad p=s\res m,\quad q=q_i,\quad \ell=L(m,p,q).
+\]
+Color $(s,t)$ red exactly when $t$ begins with the word $q0^{\ell-m}$. With no match use the one-bit word $0$ instead. This is a Borel rule on the invariant conull set of good points.
+
+Within a component and a fixed good fiber the red points form the trace of a single $t$-cylinder. The first $t$-coordinate at which two red points in that fiber can differ is exactly $\ell$, indexing from zero. Indeed, both choices at that coordinate occur by finite changes. Lemma~\ref{l:cell} therefore makes $\ell$ intrinsic to the colored component. When $\ell>1$ all red points in this fiber lie in the level-$2m$ cell specified by the decoded $(p,q)$.
+
+Every pair $(p,q)$ of length $m\ge1$ occurs in every good component. Start with any $(s,t)$ there. Prescribe $p$ on the first $m$ bits of $s$, and pick $i$ with $(m_i,q_i)=(m,q)$ so far out that $I_i$ is beyond this prefix and all original matches. Set $s\res I_i=w_i$. This leaves every later block unchanged. A finite edit to $t$ gives a red point in the desired fiber.
+
+A color-preserving isomorphism now takes each such red point into the cell with the very same prefix. Since it takes cells to cells, it preserves every literal prefix of every point. It is the identity. This proves the conull assertion of Theorem~\ref{t:gap}. In fact one obtains a distinguishing coloring on all of $X$ measurable for the completion of $\mu$. Use Proposition~\ref{p:red} on the null remainder. There each fiber has finitely many red points, whereas every good fiber has infinitely many.
+
+
+\section{Local finiteness and smoothness}
+
+A graphing of a countable Borel equivalence relation $E$ is a Borel graph with connectedness relation $E$. We use two standard facts about Borel graphs. Finite path relations of a locally countable Borel graph are Borel by Lusin--Novikov uniformization. A locally finite Borel graph has a countable Borel proper coloring and a Borel maximal independent set \cite{kst}. For the latter facts, inject the vertex space into $\Ca$ in a Borel way, and give each vertex a prefix of its image long enough to separate it from all its neighbors. Then process the resulting countably many independent classes in order, accepting each vertex with no earlier accepted neighbor.
+
+\begin{proposition}\label{p:local}
+If $H$ is a locally finite Borel graph, then $\DB(H)\le\aleph_0$ exactly when the union of its finite components is countable.
+\end{proposition}
+
+\begin{proof}
+Only countably many isomorphism types of finite graphs with countably many available colors exist. A distinguishing coloring can use each type at most once. This proves necessity even for ordinary colorings.
+
+For sufficiency, reserve a disjoint palette for the finite components and color their vertices injectively. Work on the remaining graph. Fix a Borel injection $b$ of its vertices into $\Ca$. Choose a countable Borel proper coloring $p$ of the square of the graph. In particular, the neighbors of any vertex have distinct $p$-values.
+
+Starting with all remaining vertices $A_0$, choose $A_j\subseteq A_{j-1}$ Borel maximal subject to distinct members having graph distance greater than $j$. This uses the locally finite distance-$\le j$ graph restricted to $A_{j-1}$. Induction gives
+\[
+       \operatorname{dist}(x,A_j)\le R_j=1+\cdots+j.
+\]
+The intersection of the $A_j$ meets each component in at most one vertex. On the Borel union of components it meets, this gives a Borel transversal. Such components can be distinguished with countably many colors by \cite[Theorem~2]{bk}. Explicitly, give each transversal point a distinct infinite subset of $\N$ in a Borel way and use Lusin--Novikov to enumerate its component without repetition, assigning the colors in that subset in increasing order.
+
+Elsewhere each vertex belongs to just finitely many $A_j$. Include $p(x)$ in its color and, for each $j\ge1$ with $x\in A_j$, include $j$ and the isomorphism type of the rooted radius-$R_j$ ball at $x$, marked at every vertex $y$ by
+\[
+                         (p(y), b(y)\res j).
+\]
+These are finite records, Borel in the root, drawn from a countable set. Use disjoint palettes for the three regions.
+
+A rooted $p$-preserving isomorphism of two such balls is unique if it exists. Starting at the root, the $p$-value of the next vertex determines each step along a path. A color-preserving automorphism must therefore realize the marked isomorphism at every recorded ball. Every vertex lies in such a ball for every $j$, so all prefixes of its $b$-value are preserved. This fixes it.
+\end{proof}
+
+This completes Theorem~\ref{t:gap}. The next statement locates the obstruction among equivalence relations. An equivalence relation is \emph{aperiodic} if its classes are infinite and \emph{smooth} if it admits a Borel classification by reals.
+
+\begin{theorem}\label{t:smooth}
+An aperiodic countable Borel equivalence relation $E$ is smooth if and only if every graphing $H$ of $E$ with $D(H)=2$ satisfies $\DB(H)\le\aleph_0$. If $E$ is nonsmooth there is a witnessing graphing with component diameters at most two and $\DB(H)=\cont$.
+\end{theorem}
+
+\begin{proof}
+For smooth $E$ the transversal argument above applies. Otherwise the Glimm--Effros dichotomy \cite[Theorem~6.5]{cber} gives a Borel embedding of eventual equality into $E$. Let $A$ be its Borel image. A class meeting $A$ meets it in exactly one embedded class. The image need not be saturated.
+
+Define a graph $J$ inside the $E$-classes. On $A$ take the complement of the example in Section~\ref{s:cant} within each embedded class. On the remainder $B$ consider the restricted relation $E\res B$. In each finite class of this restriction take a path through its vertices in a fixed Borel linear order. On the union of its infinite classes take a Borel union of two-sided paths covering all vertices and contained in the relation. Indeed, an aperiodic countable Borel relation contains an aperiodic hyperfinite Borel subrelation \cite[Corollary~3.20]{cber}, and a hyperfinite Borel relation is generated by a Borel automorphism \cite[Chapter~8]{cber}. Put no $J$-edges across $A,B$.
+
+Let $H$ be the complement of $J$ inside each $E$-class, with loops omitted. In a mixed class the join across the two parts gives paths of length at most two. In a class contained in $B$, every pair has a common $H$-neighbor since $J$ has degree at most two there and the class is infinite. On classes contained in $A$ we have the original example. Thus $H$ is a graphing, and $J$ is recoverable from $H$.
+
+The vertices of $A$ are exactly those of infinite $J$-degree. Indeed, in the original example the opposite $t_0$-half with fixed $s_0$ supplies infinitely many nonneighbors. Use Proposition~\ref{p:red} on $A$. On all two-sided paths use pairwise inequivalent rigid binary words. For instance the red positions can have a least element at zero with successive gaps an arbitrary sequence of ones and twos. No translation or reflection identifies different such choices, and each has trivial stabilizer. A finite path lies in a mixed class already fixed by its $A$-part, and there is at most one such path per class. Marking one endpoint suffices. These choices give $D(H)\le2$.
+
+The flips from Section~\ref{s:cant} extend by the identity on $B$. They give a nontrivial symmetry and defeat any proposed countable Borel coloring on restriction to $A$. This proves both equalities.
+\end{proof}
+
+
+\section{One extra symbol for a finite root stabilizer}\label{s:marker}
+
+Let $M=\Cay(\Gam,S)$ and $L=\Aut(M)$. The chart at $x$ in any free action identifies $g\in\Gam$ with $g^{-1}\cdot x$. In particular, left multiplication by $h$ in $M$ is a change of origin. A coloring $c$ gives the name
+\[
+                   \widehat c(x)(g)=c(g^{-1}\cdot x).
+\]
+Every isomorphism taking one root to another is expressed in their charts by an element of $K$. Thus $c$ distinguishes exactly when
+\begin{equation}\label{eq:cz}
+       K\times X\longrightarrow \mathcal A^\Gam,\qquad
+       (u,x)\longmapsto u\widehat c(x)
+       \quad\text{is injective},
+\end{equation}
+where $\mathcal A$ is the palette and $(uz)(g)=z(u^{-1}g)$. This is \cite[Proposition~3.1]{cz} in our convention. A rooted colored isomorphism between different components extends by exchanging them. Within a component it extends by the identity off that component. This explains why the full injectivity in \eqref{eq:cz} is needed.
+
+For the shift on $X=\Free(n^\Gam)$ the natural coloring $x\mapsto x(e)$ has name $x$. If $K$ is trivial this already distinguishes. Otherwise we will mark a finite subset of each component whose position determines the chart uniquely. Forgetting all letters on that subset would destroy injectivity. The point of the construction is to make room for exactly the lost letters.
+
+\begin{lemma}\label{l:marker}
+Suppose an infinite set carries a transitive permutation group $L$ whose point stabilizers have finite size $h$. There is a finite subset $P$ of size at least two with trivial setwise stabilizer in $L$.
+\end{lemma}
+
+\begin{proof}
+Every nonidentity element has infinite support. Otherwise, translating its finite support off a given finite set yields a conjugate with disjoint support. Such translations exist since only finitely many elements send any one of finitely many specified points to any point of the forbidden set. Iterating gives infinitely many nonidentity elements with disjoint supports fixing a common point, a contradiction.
+
+Fix a large integer $a$. Choose $a$ test points. For every nonidentity element fixing at least one test point add $a$ points moved by it. This costs finitely many points and ensures that every nonidentity element moves at least $a$ points of the resulting set. Enlarge the set to $F$ of size $m$ as large as desired.
+
+Choose each point of $F$ with probability $1/2$ independently to form $P$. For $u\in L$ moving $b$ points of $F$, the probability that $uP=P$ is at most $2^{-b/2}$. In a nontrivial cycle contained in $F$ all membership bits must agree. A path leaving $F$ forces every bit on it to be zero. These constraints concern disjoint sets of bits.
+
+There are at most $hm^2$ elements with $uF\cap F\ne\varnothing$. At most $2h$ elements fix more than half of $F$, by counting the pairs $(u,v)$ with $v\in F$ and $uv=v$. The probability of choosing fewer than two points or having a nontrivial stabilizer is at most
+\[
+          (m+1)2^{-m}+ 2h\,2^{-a/2}+hm^2\,2^{-m/4}.
+\]
+Choose $a$ and then $m$ to make this less than one.
+\end{proof}
+
+\begin{proposition}\label{p:extra}
+If $K$ is finite, $\DB(\Graph_n(\Gam,S))\le n+1$. Moreover, a disjoint union of at most $\cont$ copies of $M$ admits a distinguishing two-coloring.
+\end{proposition}
+
+\begin{proof}
+Choose $P$ by Lemma~\ref{l:marker}. On $M$ join two distinct points in an auxiliary graph $J$ when they belong to some common $uP$, $u\in L$. This is $L$-invariant. Only $|P||K|$ translates, counted with multiplicity, can contain a given point. Thus $J$ is locally finite even for infinite $S$. The charts transfer $J$ unambiguously to every component of the shift graph. The transferred relation is Borel, since $J$ is invariant under left translations and has a finite neighbor set at $e$.
+
+Choose a finite $J$-independent set $Q$ outside $P$ and its $J$-neighbors, large enough that
+\[
+                        (n+1)^{|Q|}\ge n^{|P|+|Q|}.
+\]
+Put $W=P\cup Q$. At a candidate center $x$ consider the image $W_x$ of $W$ in its chart. Declare two distinct centers to conflict if their images intersect or a $J$-edge joins their images. This Borel relation is locally finite. Indeed, each point belongs to only $|W|$ images counted by centers. Choose a Borel maximal independent set of centers. Every component has at least one.
+
+For every selected $x$, write a new symbol $*$ on $P_x$. On $Q_x$ write an injective encoding of the old $n$-letters on $W_x$ in the enlarged alphabet, using the same fixed injection in each chart. Leave the old letters elsewhere. This gives a Borel coloring.
+
+In the graph $J$ on the stars, the nonsingleton components are precisely the $P_x$. A colored isomorphism must take one such set $P_x$ onto another $P_y$. In the two center charts it takes $P$ onto itself and so is the identity in these coordinates. In particular it identifies the centers, all sites of $Q$, and their order. The encoding recovers every old letter on the block. Applying this at every marked set and using the unchanged letters outside the blocks recovers the whole old name in the matching charts. Hence $x=y$, and the isomorphism fixes the entire component.
+
+For the ordinary two-coloring mark a single $P$ in each copy and an arbitrary subset of a countably infinite independent set outside its closed $J$-neighborhood. Use a different subset for each copy. The unique nonsingleton marked component in $J$ fixes the chart, so the subsets distinguish the copies and every colored copy is rigid.
+\end{proof}
+
+
+\section{A finite-model lower bound}\label{s:sofic}
+
+Use right coordinates for finite models. A countable group is \emph{sofic} if it has finite sets $V$ of sizes tending to infinity and permutations $v\mapsto v\cdot g$ for $g\in\Gam$, with $v\cdot e=v$, such that on each fixed finite list of group elements almost all vertices have distinct images for distinct elements and satisfy
+\[
+                (v\cdot g)\cdot h=v\cdot(gh)
+\]
+for the indicated products. A property holds at almost all vertices if the fraction satisfying it tends to one.
+
+We include a direct finite-model argument for the entropy fact we need. It is an instance of the Bernoulli entropy principle for sofic groups \cite{bowen}. The same finite approximations will let us count missing edge labels.
+
+\begin{lemma}\label{l:entropy}
+Let $\Gam$ be countably infinite and sofic. Suppose a Borel coloring $c$ of $\Free(n^\Gam)$ with $k$ colors has injective name map. For the uniform product measure on $n^\Gam$, the output name $Z=\widehat c(x)$ satisfies
+\[
+                       H(Z|_F)\ge |F|\log n
+\]
+for every nonempty finite $F\subset\Gam$, where $Z|_F$ denotes restriction and $H$ is Shannon entropy with natural logarithms. In particular $k\ge n$, and if $k=n$ the output has uniform product law.
+\end{lemma}
+
+\begin{proof}
+The input is free almost surely. For each $g\ne e$, one can test equality of letters along infinitely many disjoint pairs related by $g$, and the probability of passing all tests is zero. The inverse on the image of the name map is Borel by Lusin--Souslin. For any small $\eta>0$, choose a finite window $U$ and a table reading $Z|_U$ that recovers $x(e)$ with error below $\eta$. Such approximations of finite-valued measurable functions follow by approximating their fibers by finite unions of cylinders.
+
+Next approximate $c(x)$ by a table on a finite window $W$, with error below $\eta/(|F|+|U|)$. Use this same table at each vertex of a finite sofic model with independent uniform input letters $A_v$, reading $(A_{v\cdot w})_{w\in W}$ and writing $B_v$. For all but a vanishing fraction of roots, the joint law of the input at the root and the table outputs in $F\cup U$ agrees with the law of the corresponding finite-window experiment on $\Gam$. This uses only the equalities and inequalities among the finitely many positions $e,g,gw$ with $g\in F\cup U$, $w\in W$.
+
+By the union bound, at good roots the output $F$-word is within $\eta$ in total variation of $Z|_F$, and the inverse table errs with probability at most $2\eta$. If $\rho$ is the mean error over the model and $h_2$ is binary entropy, then
+\[
+ \frac{H(B)}{|V|}\ge \log n-h_2(\rho)-\rho\log n,\qquad
+                   \rho\le2\eta+o(1).
+\]
+Indeed, given $B$, one may specify $A$ by the error indicators followed by the true letters on the error set. Subadditivity and concavity bound the conditional entropy by the cost of this description.
+
+In the other direction,
+\[
+               |F|H(B)\le \sum_{v\in V} H((B_{v\cdot g})_{g\in F})+o(|V|).
+\]
+Order $V$ and discard the $o(|V|)$ roots with repeated coordinates in the word. In each remaining word expand entropy in the induced order. Each summand is at least the entropy of that coordinate conditioned on all earlier coordinates of $V$. Before discarding, each coordinate occurred $|F|$ times with multiplicity since each $g$ acts by a permutation. Restoring the missing occurrences in the lower bound costs at most $\log k$ per occurrence.
+
+Take the limit in model size and then let $\eta$ decrease to zero. Continuity of entropy on the fixed finite simplex gives the assertion. Equality with $|F|\log k$ characterizes the uniform distribution on $k^F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:finite}]
+Equation~\eqref{eq:cz} gives the injectivity required by the lemma. If $k=n$, the Borel image of the name map has full uniform product measure. Every permutation of the coordinates preserves this measure. Hence the image meets every one of its $K$-translates, which by \eqref{eq:cz} forces $K$ to be trivial. Proposition~\ref{p:extra} gives the upper bound.
+\end{proof}
+
+
+\section{Recovering generator names on a tree}\label{s:tree}
+
+\subsection{A local inverse that reads directions}
+
+Let $A$ be a countable locally finite group, possibly trivial. Here local finiteness of a group means that every finitely generated subgroup is finite. Put $P=A*F_{\mathcal B}$ for a finite or countable free basis $\mathcal B$. Use every nonidentity element of $A$ and all signed basis elements as steps. Each left coset of $A$ is a clique with its steps labeled by the corresponding group elements. The free steps join these cliques in a tree. Indeed, a cycle after contracting the cliques would give a nonempty reduced free-product word equal to the identity.
+
+Select $r\ge2$ basis elements and let $I$ consist of them and their inverses. Write $d=2r$. Erase the names and directions on the $I$-edges, leaving every other step labeled. Let $K_I$ be the group of rooted automorphisms of this partially labeled graph. The extra named steps allow us to apply a uniform lower bound to one finite family at a time.
+
+\begin{proposition}\label{p:ports}
+Suppose that $c$ is a Borel $k$-coloring of $\Free(n^P)$ and \eqref{eq:cz} is injective for $K_I$ in place of $K$. Then
+\[
+                              k\ge n\,d!/d^{d/2}.
+\]
+\end{proposition}
+
+The finite experiment behind this bound starts with $r$ numbered permutations. If one sees only the resulting undirected graph, one has lost about $(d!/d^{d/2})^N$ possibilities on $N$ vertices. The proof must justify why the coloring allows one to put the labels back. Injectivity of the name map alone would only recover the input after the labels were supplied.
+
+\begin{lemma}\label{l:inverse}
+For each $\delta>0$ there is a finite window and a rule on its partially labeled, vertex-colored rooted copies which, with probability at least $1-\delta$ for uniform product input, recovers the original letter at the root and assigns the correct $d$ signed names to its incident $I$-edges. On these successful inputs the rule is independent of the presentation of the window.
+\end{lemma}
+
+\begin{proof}
+Exhaust $A$ by finite subgroups $A_m$ and the basis by finite subsets $\mathcal B_m$ containing the selected generators. Use the windows in $A_m*F_{\mathcal B_m}$ consisting of the root clique together with all cliques reached in at most $m$ free steps. Here a clique is a coset of $A_m$, and only the listed steps are used. These windows are finite, increase to $P$ and are invariant under $K_I$.
+
+Every rooted isomorphism of such a window respecting the visible labels extends to $K_I$. On a clique its value at the entry point determines all other images by the named $A_m$-steps. Extend this correspondence to the whole $A$-clique by the same rule. At each vertex the used named free steps already match by name and the remaining anonymous edges occur in equal numbers. Match those arbitrarily, respect all unused names, and continue from the new entry points. Distinct branches cannot meet after the full cliques are contracted. This also exhibits $K_I$ as the inverse limit of finite symmetry groups, hence as a compact group.
+
+By Lusin's theorem take a compact subset $C$ of the free part of measure greater than $1-\delta$ on which $\widehat c$ is continuous. Then
+\[
+                  (u,x)\mapsto u\widehat c(x)
+                      \quad (u\in K_I,\ x\in C)
+\]
+is a continuous injection from a compact space into a Hausdorff space. Its inverse is continuous on the image. The finite-valued data $x(e)$ and $(u(s))_{s\in I}$ are therefore determined there by one common finite window. To see the uniformity, cover the compact image by finitely many cylinders on which the data are fixed and enlarge the window to contain their coordinates.
+
+Read a window in any chart preserving the partial labels. Changing the chart extends to an element of $K_I$, so the inverse data change by exactly the corresponding permutation of incident edges. Thus every presentation gives the same physical assignment on inputs from $C$. A fixed choice on unsuccessful windows, or a failure symbol, completes the rule.
+\end{proof}
+
+\subsection{Counting the erased data}
+
+\begin{proof}[Proof of Proposition~\ref{p:ports}]
+Fix $0<\epsilon<1/2$ and take $\delta<\epsilon/10$ in Lemma~\ref{l:inverse}. Let $U$ be its window. Approximate $c$ by a finite input table with error below $\delta/|U|$. At a random root all table outputs in $U$ agree with the true outputs except on an event of probability at most $\delta$. Include in a finite list all generators and finite words used by these two windows.
+
+Enlarge the finite list to include a finite subgroup $A_m$ containing all the $A$-steps used. Take $N$ numbered vertices, with $N$ a multiple of $|A_m|$. On disjoint copies of $A_m$ use the regular right action of $A_m$. For each listed positive free generator choose an independent uniform permutation of all $N$ vertices, using its inverse for the negative step. Also choose independent uniform input letters.
+
+For any fixed window over this finite alphabet, a uniform root sees the prescribed tree of labeled cliques with probability $1-O(1/N)$. Exposing an unused image or preimage gives a uniform choice among the remaining possibilities. After each free step into a fresh clique expose that whole clique using the known $A_m$-action. Only a bounded number of exposures is needed and the probability that a new free edge returns to an exposed clique is $O(1/N)$. The constants may depend on the windows and $A_m$.
+
+Write the table outputs at all vertices, then forget the selected generators' names and directions. Keep the other permutations available to the reader. The window can be explored without the erased labels. From a named clique take every incident anonymous edge and every listed named free step, omitting the return edge, and iterate up to the specified depth. At a root with the prescribed neighborhood this recovers the required window up to a rooted partial-label isomorphism. The law of its table outputs is exactly that of the corresponding experiment on $P$. Call a vertex bad if this neighborhood fails, or if the rule misses its letter or any selected incidence. In particular every vertex incident to a loop or a repeated edge in the selected graph is bad. The expected fraction of bad vertices is at most $2\delta+o(1)$. By Markov's inequality, at least half of the experiments have at most $\epsilon N$ bad vertices for large $N$. Fix values of the other permutations for which this fraction of successes still holds. There remain at least
+\begin{equation}\label{eq:samples}
+                          \tfrac12 (N!)^r n^N
+\end{equation}
+successful choices of the selected permutations and input.
+
+We now describe such a choice. The underlying undirected selected multigraph is $d$-regular, with loops counted twice. There are $(dN-1)!!$ pairings of $d$ numbered sockets at each of $N$ vertices. Each multigraph under consideration has at least $(d!)^{(1-\epsilon)N}$ representations. At each simple vertex all incident edges have distinct other endpoints, so permuting its sockets gives $d!$ distinct choices, independently over those vertices. This lower bound avoids any simplicity assumption on the random graph.
+
+Given the multigraph, the fixed other permutations and the $k$-colors, record the bad set. At every other vertex both the input letter and all incident names are known. At each bad vertex record a letter and an assignment of the signed names to the $d$ incidences, using a fixed representative for parallel edges and loops. These records determine the selected permutations. Thus \eqref{eq:samples} is at most
+\[
+     \frac{(dN-1)!!}{(d!)^{(1-\epsilon)N}}\,
+        k^N\sum_{j\le\epsilon N}\binom Nj(nd!)^j .
+\]
+By Stirling's formula and $d=2r$,
+\[
+       \frac{1}{N}\log\frac{(dN-1)!!}{(N!)^r}
+                       =\frac d2\log d+o(1).
+\]
+The logarithm of the sum divided by $N$ is at most
+$h_2(\epsilon)+\epsilon\log(nd!)+o(1)$. Take $N$ to infinity and then $\epsilon$ to zero to obtain
+\[
+                 \log k\ge \log n+\log(d!)-\tfrac d2\log d .
+\]
+\end{proof}
+
+\subsection{Reading one generator at a time}
+
+The upper bound exploits the fact that once all the forward edges of one generator are known, all its backward edges are known for free.
+
+\begin{proof}[Proof of Theorem~\ref{t:tree}]
+For the lower bound take all $r$ generators in Proposition~\ref{p:ports}. The same random permutation experiment, by letting the tested radius increase along a subsequence, gives finite sofic models of $F_r$. Theorem~\ref{t:finite} gives the additional lower bound $n+1$.
+
+Write the positive generators as $a_1,\ldots,a_r$. At each vertex $v$, write $v_s=s^{-1}\cdot v$. For $i<r$ we want to recognize $v_{a_i}$ among the neighbors $v_s$ for $s=a_j^{\pm1}$ with $j\ge i$. Form an auxiliary Borel graph by joining $v_{a_i}$ to every other vertex in this list, for every $v$ and every $i<r$. Each center contributes
+\[
+                \sum_{i=1}^{r-1}(2(r-i+1)-1)=r^2-1
+\]
+pairs. Each pair type gives each vertex at most two neighbors, since each named step is bijective. The degree bound $2r^2-2$ gives a Borel proper coloring $p$ with $2r^2-1$ colors \cite[Proposition~4.6]{kst}.
+
+Store $p(v)$ at $v$. For each $i<r$ also store the rank of $p(v_{a_i})$ in the increasing list of \emph{distinct} $p$-values among the remaining neighbors. Its value occurs only once there. The successive rank records have at most
+\[
+                      (2r)(2r-2)\cdots4=2^{r-1}r!
+\]
+possibilities in total. A color-preserving isomorphism now preserves the first forward generator everywhere. It preserves its inverse as well, so one can remove both directions and proceed by induction.
+
+The remaining graph consists of two-sided $a_r$-paths. On those paths apply the block construction of Proposition~\ref{p:extra} to the original letters $v(e)$ using $n+1$ symbols. The path has a root stabilizer of size two. The proof of that proposition recovers the positive direction and the old letters on every path, even if the letter sequence on the path is periodic. Indeed, the marked sets determine the oriented charts before any old letters are read. This use of the construction requires freeness of the path action, which holds here.
+
+All signed steps and all original letters have now been recovered. In charts at corresponding vertices the input names agree, so the vertices are equal. The palette has size at most $(2r^2-1)2^{r-1}r!(n+1)$. Stirling's formula in the two bounds gives the stated logarithmic estimate.
+\end{proof}
+
+
+\section{Four generating sets on one group}\label{s:mark}
+
+Write $\la=\bigoplus_{\N}\mathbf Z/2\mathbf Z$, $\Delta=F_\infty$ and $\Gam=\la*\Delta$. This group is sofic by exactly the tree-of-cliques experiment in Section~\ref{s:tree}. Use the first $m$ binary coordinates for the finite subgroup and the first $m$ free generators, mapping the remaining generators to the identity. For each $m$ choose a model in which at least a fraction $1-1/m$ of roots see the prescribed window of free radius $m$. Such a model exists by the exploration estimate there. Every fixed finite list of words and their products is eventually tested by these windows.
+
+\subsection{The finite values}
+
+We give explicit markings to avoid assumptions about the existence of a rigid Cayley representation. We first construct a countable rigid graph $R$ in which every vertex has infinite degree and two distinct vertices have at most one common neighbor.
+
+Start with a vertex and attach infinitely many simple cycles at it. At the next stage do this at each new vertex, and continue. Each cycle meets the previous graph only at its base, and new cycles are otherwise disjoint. Give all cycles globally distinct lengths at least five. This can be done by reserving disjoint infinite sets of lengths for each pair consisting of a stage and a base index. Every simple cycle is one of the attached cycles, since a path leaving an attachment through its base would have to repeat that base to return. Each vertex is an intersection of two cycles of unique lengths. This proves rigidity, and the absence of quadrilaterals gives the common-neighbor bound.
+
+Use either $R$ or the disjoint union of two copies of $R$ as a graph $T$ on the indices of the binary basis $(b_i)$. The latter graph has automorphism group of order two. Mark $\la$ by
+\[
+           b_i\quad(i\in\N),\qquad b_i+b_j\quad(ij\in E(T)).
+\]
+An edge of type $b_i$ lies in infinitely many triangles. An edge of type $b_i+b_j$ lies in exactly $2+2|N_T(i)\cap N_T(j)|\le4$. Indeed its common neighbors at the origin are the two singletons and the two pairs contributed by each common neighbor. Keeping just the infinite-triangle edges recovers the graph of finite subsets joined by changing one coordinate. Every rooted automorphism of this graph is a permutation of its coordinates. Distances to the origin and the singletons determine membership in a finite subset. The extra pair edges then restrict the coordinate permutations exactly to $\Aut(T)$.
+
+For $\Delta$ take free generators $a_i$, $i\ge0$. Choose $L_i=8\cdot3^i$. Include both signs of every power $a_i^j$ for $1\le j\le L_i$, and include
+\[
+                            a_i^{-1}a_{i+1}
+                   \quad\text{and its inverse for each }i .
+\]
+In this graph a connecting edge lies in one triangle. An edge of power $j$ lies in $2L_i-1-j$ triangles within its line, and only for $j=1$ are there additional triangles, one for each index adjacent to $i$ in the index path. To verify the count, list the neighbors of the identity. Powers on the same line are joined when their exponents differ by at most $L_i$. Powers on different lines are joined exactly at the two positive first powers of consecutive indices. A neighbor $a_i^{-1}a_j$ for consecutive $i,j$ is joined among the neighbors only to $a_i^{-1}$. A further connecting neighbor would require a triangle of indices. These facts follow by free reduction.
+
+The intervals $[L_i-1,2L_i]$ are disjoint. Within each interval the largest realized triangle count identifies the two first-power neighbors. Among those two, the positive one is the one adjacent to a first-power neighbor of the next index. All positive steps are thus determined at every vertex. The root stabilizer is trivial.
+
+On $\Gam$ first take the union of the markings in the two factors. Triangles stay within a factor. The finite counts for $\la$ are between two and four, and those for $\Delta$ are one or at least seven. Thus every automorphism preserves the two kinds of edges. The $\la$-cosets are recognizable, as are all positive steps $a_i$.
+
+With $T=R$ every binary step is determined in each coset, so fixing the root fixes the entire graph. With two copies of $R$ there is a difficulty. The swap of the copies can be chosen separately in different cosets. To force a single choice, let $b,b'$ be the two basis elements corresponding to matching vertices in the copies and add the generators
+\[
+                u a_i^{\pm1}u \qquad(u\in\{b,b'\},\ i\ge0).
+\]
+These new edges lie in no triangle. Multiplying a new generator on either side by an old one gives neither a pure factor element nor a new generator, by reduced form. For a product of two new generators the middle binary letters either differ, leaving five syllables, or cancel, leaving a conjugate of a product of two signed free letters. The latter is the identity or has a free word of length two between its binary letters. Hence all old edge types remain recognizable.
+
+On each $\la$-coset $C$ an automorphism carries binary steps by a single permutation $\pi_C$ of the basis, the identity or the swap. This follows by translating in the coset and applying the rooted calculation above. For any $x$ the pair
+\[
+                              xb,\quad xa_i b
+\]
+is joined by a new edge. Its images are joined by a new edge only if $\pi_{x\la}(b)=\pi_{xa_i\la}(b)$. Thus the choices agree across every free step and hence everywhere. Both choices occur, since the global swap extends to the free product fixing all free generators. The two root stabilizers therefore have sizes one and two. Theorem~\ref{t:finite} and Proposition~\ref{p:extra} give the two finite values with ordinary distinguishing number two.
+
+\subsection{The continuum value}
+
+Identify $\la$ with finite changes of interleaved bits. Let $S_\la$ consist of the nonzero changes for which the first change is an $s$-bit or all changed bits are $t$-bits. The graph of these steps on $X$ from Section~\ref{s:cant} is exactly $G$. Every single-coordinate change is allowed. Mark $\Gam$ by
+\[
+                          S_\la\ \cup\ (\Gam\setminus\la).
+\]
+Each component is the complete join of copies of $\Cay(\la,S_\la)$ on the left cosets. Every internal automorphism of one copy extends by the identity.
+
+We embed the free $\la$-action of Section~\ref{s:cant} into the binary shift. Let $f(x)$ be the parity of the first one in the interleaved sequence, assigning zero to the all-zero sequence. Use $x\mapsto(g\mapsto f(g^{-1}\cdot x))$. If two sequences first differ at $j$, make their common earlier bits zero by a finite change. Also make bit $j+1$ equal to one in the sequence with bit $j$ equal to zero. The first ones now have opposite parities. This proves injectivity. Every image attains both values.
+
+Extend the images by zero outside $\la$. This is a Borel $\la$-equivariant injection into $\Free(n^\Gam)$ for each $n\ge2$. Indeed, translation by an element outside $\la$ moves the nonempty support to a disjoint coset. Each embedded $\la$-orbit fills one copy in the join. A countable Borel coloring would pull back to a coloring admitting a nonidentity symmetry \emph{within one such orbit}, by the category argument. That symmetry extends to the entire shift graph. This proves the continuum lower bound.
+
+For the ordinary upper bound take the complement within each component. Its connected components are exactly the level-one cells of the individual copies by Lemma~\ref{l:cell}. Proposition~\ref{p:red} distinguishes all those blocks with two colors. A nonidentity translation in a single copy shows that one color fails.
+
+\subsection{The countably infinite value}
+
+Partition the free basis into one generator $a_0$ and disjoint sets of $r$ generators for $r=2,3,\ldots$. Include $a_0^{\pm1}$, all nonzero elements of $\la$ and all nonidentity reduced words of length at most two using only one $r$-block. Thus the binary cosets are cliques, and each $r$-block subtree is replaced by its square.
+
+The $a_0$-edges are precisely the edges lying in no triangle. Every edge within a binary clique or a squared subtree is in a triangle. Contracting binary cliques gives the original tree of free steps, and the shortcuts do not cross an $a_0$-edge in that tree. Thus the union of the two-sided $a_0$-paths is intrinsic. In the shift graph it is a Borel spanning graph. A countable distinguishing Borel coloring of the paths, supplied by Proposition~\ref{p:local}, distinguishes the whole graph. Ordinary binary colors suffice by the rigid path words used in Theorem~\ref{t:smooth}.
+
+Now fix any $r$-block and erase just its signed names in the original tree of cliques. Every element of $K_I$ from Section~\ref{s:tree} preserves the new graph, since it carries paths of length at most two within this block to paths of the same kind and respects all other names. Any finite distinguishing Borel coloring would therefore satisfy Proposition~\ref{p:ports} for every $r$. The factors $(2r)!/(2r)^r$ tend to infinity. This proves the required lower bound on the full shift graph.
+
+\subsection{Making the diameters equal}
+
+The continuum example already has diameter two. For each of the other three markings replace the generating set $S$ by $\Gam\setminus(S\cup\{e\})$. In each case the old steps have bounded free-product syllable length. Given two group elements, a word of sufficiently large syllable length is an old nonneighbor of both. Hence the complement within each component has diameter two, with the same components and the same automorphisms. The new set generates and preserves both distinguishing numbers. This completes Theorem~\ref{t:four}.
+
+
+\section*{Acknowledgment}
+Zirun Nie proposed looking for open problems in mathematical logic and asked how far a solution could go beyond the first example. Astra, the GPT-6-family assistant in OpenAI Codex, selected the questions of Bilge and Kaya, developed the constructions and proofs, checked the literature, wrote the manuscript and prepared the finite checks accompanying it. Those checks concern finite instances. The proofs of the infinite statements are given above.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bk} O. Bilge and B. Kaya,
+\href{https://arxiv.org/abs/2508.08201v3}{Borel distinguishing number},
+arXiv:2508.08201v3 (2025), especially \href{https://arxiv.org/pdf/2508.08201v3\#page=10}{\S6, p.~10}.
+
+\bibitem{bowen} L. Bowen,
+\href{https://arxiv.org/abs/0804.3582}{Measure conjugacy invariants for actions of countable sofic groups},
+\emph{J. Amer. Math. Soc.} \textbf{23} (2010), 217--245.
+
+\bibitem{cz} J. Chen and J. Zou,
+\href{https://arxiv.org/abs/2609.15003v1}{The Borel distinguishing number of Schreier graphs},
+arXiv:2609.15003v1 (2026).
+
+\bibitem{cber} A. S. Kechris,
+\href{https://pma.caltech.edu/documents/5921/CBER.pdf}{The theory of countable Borel equivalence relations},
+Cambridge University Press, 2024.
+
+\bibitem{kst} A. S. Kechris, S. Solecki and S. Todorcevic,
+\href{https://doi.org/10.1006/aima.1998.1771}{Borel chromatic numbers},
+\emph{Adv. Math.} \textbf{141} (1999), 1--44.
+\end{thebibliography}
+\end{document}

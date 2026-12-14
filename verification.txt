@@ -1,0 +1,6 @@
+Cantor cells: 4096 suffixes, top split and all common-neighbor cases passed.
+Cylinder flips: all 42 prefix/bit choices. Parity code: all 32640 input pairs.
+Free-product marking: all 244 triangle counts and swap tests passed.
+Socket count: 138 graphs, 2027025 pairings, 576 permutation pairs.
+Rank decoder: 55704 directed choices, all residual paths/cycles correct.
+Finite checks only. See the mathematical arguments in the paper.

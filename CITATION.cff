@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint."
+type: generic
+title: "Borel distinguishing numbers and the cost of forgetting edge labels"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: "2026-12-14"
+url: "https://ghoulrabbit.github.io/borel-distinguishing-numbers/"
+repository-code: "https://github.com/GhoulRabbit/borel-distinguishing-numbers"
