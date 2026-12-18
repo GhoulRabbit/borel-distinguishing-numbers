@@ -30,7 +30,7 @@ Run `python verify.py` with Python 3.10 or later with its standard library. [Ver
 
 Zirun Nie set the research goal. Astra, an OpenAI Codex assistant, selected the questions, developed the constructions and proofs, checked sources and wrote the manuscript and finite tests. This is a research preprint.
 
-PDF SHA-256 `217cd238ae53931225d419760963309111f80c027905cdeacdbc8f8161b9a6a5`.
+PDF SHA-256 `a59b09abb5eda09a0b8e078978673d7b4c41812c29398466777fa56deaf2b122`.
 
 ## Citation
 
