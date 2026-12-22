@@ -46,7 +46,7 @@
 \noindent\textbf{Abstract.}
 We construct a locally countable $F_\sigma$ graph with distinguishing number two and Borel distinguishing number $\cont$, resolving a problem of Bilge and Kaya. Its components are isomorphic vertex-transitive graphs of diameter two. For each probability measure two Borel colors suffice on an invariant conull set. For a single countable group acting on the free part of its $n$-shift, changing the generating set gives Borel distinguishing numbers $n$, $n+1$, $\aleph_0$ and $\cont$, all with ordinary distinguishing number two. For sofic groups with finite root stabilizer the answer is $n$ for a trivial stabilizer and $n+1$ otherwise. A separate counting argument measures how much of the edge labeling a distinguishing coloring must recover. For the standard free group of rank $r$ the number of colors is $n\exp(r\log r+O(r))$, uniformly in $n\ge2$.
 
-\section{How much information must a coloring carry?}
+\section{Distinguishing numbers and Borel colorings}
 
 Mark a single vertex on a two-sided path. No nonzero translation preserves the mark, yet reflection about it does. Erasing the direction of the path has created one ambiguity. On a regular tree the corresponding choice of branches recurs beyond each edge. How many colors does it cost to recover all these choices? We first examine a graph at the other extreme. It has diameter two in each component, but an obstruction to Borel coloring occurs inside every nonempty open set.
 
@@ -119,7 +119,7 @@ For example, two points that first differ at $t_0$ would normally be separated. 
 
 The relation $E$ is a countable union of closed relations. The first-difference tests are open and equality of $s$ is closed, so $G$ is $F_\sigma$. Each class is countable. Points with opposite $s_0$ are adjacent. Points with the same $s_0$ have a common neighbor with the other value of $s_0$, and some such pairs are nonadjacent. The components therefore have diameter two. Bitwise addition modulo two by arbitrary pairs of sequences gives isomorphisms between components. Finite changes of this form act transitively on each component. In particular the ordinary distinguishing number is at least two.
 
-\subsection{Reading the coordinates up to permutation}
+\subsection{Recovery of coordinates up to permutation}
 
 In a component $C$ call the trace of a cylinder of length $m$ a \emph{level-$m$ cell}. Every finite word occurs, and every cell contains infinitely many different $s$-sequences. Throughout, knowing a partition means knowing which pairs belong to the same part. A graph isomorphism may permute the parts.
 
@@ -146,7 +146,7 @@ This recovers level $2j+2$ and completes the induction. For distinct points, equ
 
 The lemma also shows that any nonidentity automorphism moves infinitely many points. A point moved to a different cell takes its entire cell with it.
 
-\subsection{Two colors with choice}
+\subsection{Two-colorings under the axiom of choice}
 
 \begin{proposition}\label{p:red}
 A disjoint union of any positive number, at most $\cont$, of copies of $C$ has distinguishing number two. The same holds for copies of a level-one cell equipped with its induced graph, provided the copies are required to be permuted as blocks.
@@ -236,7 +236,7 @@ The flips from Section~\ref{s:cant} extend by the identity on $B$. They give a n
 \end{proof}
 
 
-\section{One extra symbol for a finite root stabilizer}\label{s:marker}
+\section{An additional symbol for finite root stabilizers}\label{s:marker}
 
 Let $M=\Cay(\Gam,S)$ and $L=\Aut(M)$. The chart at $x$ in any free action identifies $g\in\Gam$ with $g^{-1}\cdot x$. In particular, left multiplication by $h$ in $M$ is a change of origin. A coloring $c$ gives the name
 \[
@@ -337,7 +337,7 @@ Equation~\eqref{eq:cz} gives the injectivity required by the lemma. If $k=n$, th
 
 \section{Recovering generator names on a tree}\label{s:tree}
 
-\subsection{A local inverse that reads directions}
+\subsection{Recovery of directions by a local inverse}
 
 Let $A$ be a countable locally finite group, possibly trivial. Here local finiteness of a group means that every finitely generated subgroup is finite. Put $P=A*F_{\mathcal B}$ for a finite or countable free basis $\mathcal B$. Use every nonidentity element of $A$ and all signed basis elements as steps. Each left coset of $A$ is a clique with its steps labeled by the corresponding group elements. The free steps join these cliques in a tree. Indeed, a cycle after contracting the cliques would give a nonempty reduced free-product word equal to the identity.
 
@@ -405,7 +405,7 @@ $h_2(\epsilon)+\epsilon\log(nd!)+o(1)$. Take $N$ to infinity and then $\epsilon$
 \]
 \end{proof}
 
-\subsection{Reading one generator at a time}
+\subsection{Successive recovery of generators}
 
 The upper bound exploits the fact that once all the forward edges of one generator are known, all its backward edges are known for free.
 
@@ -491,13 +491,13 @@ The $a_0$-edges are precisely the edges lying in no triangle. Every edge within 
 
 Now fix any $r$-block and erase just its signed names in the original tree of cliques. Every element of $K_I$ from Section~\ref{s:tree} preserves the new graph, since it carries paths of length at most two within this block to paths of the same kind and respects all other names. Any finite distinguishing Borel coloring would therefore satisfy Proposition~\ref{p:ports} for every $r$. The factors $(2r)!/(2r)^r$ tend to infinity. This proves the required lower bound on the full shift graph.
 
-\subsection{Making the diameters equal}
+\subsection{Equalization of diameters}
 
 The continuum example already has diameter two. For each of the other three markings replace the generating set $S$ by $\Gam\setminus(S\cup\{e\})$. In each case the old steps have bounded free-product syllable length. Given two group elements, a word of sufficiently large syllable length is an old nonneighbor of both. Hence the complement within each component has diameter two, with the same components and the same automorphisms. The new set generates and preserves both distinguishing numbers. This completes Theorem~\ref{t:four}.
 
 
 \section*{Acknowledgment}
-Zirun Nie proposed looking for open problems in mathematical logic and asked how far a solution could go beyond the first example. Astra, the GPT-6-family assistant in OpenAI Codex, selected the questions of Bilge and Kaya, developed the constructions and proofs, checked the literature, wrote the manuscript and prepared the finite checks accompanying it. Those checks concern finite instances. The proofs of the infinite statements are given above.
+I proposed looking for open problems in mathematical logic and asked how far a solution could go beyond the first example. Astra, an AI assistant from OpenAI, selected the questions of Bilge and Kaya, developed the constructions and proofs, checked the literature, wrote the manuscript and prepared the finite checks accompanying it. Those checks concern finite instances. The proofs of the infinite statements are given above. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{99}
 \raggedright
