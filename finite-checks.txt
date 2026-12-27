@@ -1,0 +1,4 @@
+K4, three priorities, exhaustive: 59049
+K3,3, two priorities, exhaustive: 147456
+Multistep tests on odd complete graphs: 432
+All finite checks passed.

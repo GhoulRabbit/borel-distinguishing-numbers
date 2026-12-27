@@ -41,10 +41,14 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Borel distinguishing numbers\\ and the cost of forgetting edge labels\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 14 December 2026
+\vspace{3pt}Version 2.0, 27 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-We construct a locally countable $F_\sigma$ graph with distinguishing number two and Borel distinguishing number $\cont$, resolving a problem of Bilge and Kaya. Its components are isomorphic vertex-transitive graphs of diameter two. For each probability measure two Borel colors suffice on an invariant conull set. For a single countable group acting on the free part of its $n$-shift, changing the generating set gives Borel distinguishing numbers $n$, $n+1$, $\aleph_0$ and $\cont$, all with ordinary distinguishing number two. For sofic groups with finite root stabilizer the answer is $n$ for a trivial stabilizer and $n+1$ otherwise. A separate counting argument measures how much of the edge labeling a distinguishing coloring must recover. For the standard free group of rank $r$ the number of colors is $n\exp(r\log r+O(r))$, uniformly in $n\ge2$.
+We resolve the finite-to-uncountable separation problem of Bilge and Kaya and determine the first two terms of the logarithmic cost of forgetting the generators on a regular tree. For the standard free group of rank $r$, the free $n$-shift has Borel distinguishing number
+\[
+          n\exp\big(r\log(2r)-2r+O(r^{19/20})\big)
+\]
+uniformly in $n\ge2$. The upper bound encodes any prescribed Schreier decoration of a $2r$-regular Borel graph by vertex colors, with a local decoder. It matches the finite-model counting bound up to a subexponential factor. For every fixed $d\ge2$, Borel realizations of the same abstract forest of $d$-regular trees have precisely the Borel distinguishing numbers $2,3,\ldots,\aleph_0$. The uncountable separation uses a locally countable $F_\sigma$ graph with distinguishing number two and hyperfinite connectedness. We also compute the free-shift value for sofic groups with finite root stabilizer.
 
 \section{Distinguishing numbers and Borel colorings}
 
@@ -101,10 +105,19 @@ For $r\ge2$,
  \max\left\{n+1,\left\lceil n\frac{d!}{d^{d/2}}\right\rceil\right\}
  \ \le\ \DB(\Graph_n(F_r,S_r))\ \le\ (2r^2-1)2^{r-1}r!(n+1).
 \]
-Consequently $\log(\DB(\Graph_n(F_r,S_r))/n)=r\log r+O(r)$, with an absolute error constant.
+More precisely,
+\[
+      \log\frac{\DB(\Graph_n(F_r,S_r))}{n}
+          =r\log(2r)-2r+O(r^{19/20}),
+\]
+uniformly over $n\ge2$.
 \end{theorem}
 
-For $F_2$ the bounds are $\lceil3n/2\rceil$ and $28(n+1)$. The exact value remains open. The previous general upper bound was $n(d^2+1)^{d+1}$ \cite[Theorem~1.4]{cz}. In the lower bound the factor $d!/d^{d/2}$ arises by counting the ways to put directions and generator names back on a typical finite graph. A local inverse to a Borel coloring has to recover these names as well as the original letters. Sections~\ref{s:marker}--\ref{s:tree} develop the two coding arguments. Section~\ref{s:mark} combines them with the Cantor-space construction to prove Theorem~\ref{t:four}.
+The explicit upper bound, obtained by naming the forward steps one at a time, gives $r\log(2r)-r+O(\log r)$ in the logarithm. The second estimate saves a further $r+o(r)$. Its proof works on every regular Borel graph carrying a prescribed Schreier decoration. It encodes blocks of bijections, with a communication cost per step asymptotic to the logarithm of the remaining degree minus one. A separate code for neighborhood averages makes the bound uniform over all vertices.
+
+For $F_2$ the explicit bounds are $\lceil3n/2\rceil$ and $28(n+1)$. The exact value remains open. Theorem~\ref{t:localentropy} gives a necessary condition at the lower endpoint for even $n$. In particular, for $n=2$ a three-color solution would yield a Schreier decoration of the four-regular tree as an equivariant measurable function of independent uniform three-color inputs. The previous general upper bound was $n(d^2+1)^{d+1}$ \cite[Theorem~1.4]{cz}. In the lower bound the factor $d!/d^{d/2}$ arises by counting the ways to put directions and generator names back on a typical finite graph. A local inverse to a Borel coloring has to recover these names as well as the original letters. Sections~\ref{s:marker}--\ref{s:encoding} develop these arguments. The same asymptotic estimate in degree $d$ holds for the standard tree with one additional involutive step. Corollary~\ref{c:universal} gives the sharp exponential rate for the worst ratio between the two Borel distinguishing numbers with and without the prescribed labels.
+
+Even when $d$ is fixed, the abstract regular forest does not determine its Borel distinguishing number. In Section~\ref{s:spectrum} we show that a forest consisting of continuum many copies of the $d$-regular tree admits every value from two through $\aleph_0$. In particular, the rooted model that identifies different presentations of the same rigid $n$-colored tree has value exactly $n$. Section~\ref{s:mark} returns to a fixed group and varies its generating set to prove Theorem~\ref{t:four}.
 
 
 \section{A graph with two recoverable partitions}\label{s:cant}
@@ -409,7 +422,7 @@ $h_2(\epsilon)+\epsilon\log(nd!)+o(1)$. Take $N$ to infinity and then $\epsilon$
 
 The upper bound exploits the fact that once all the forward edges of one generator are known, all its backward edges are known for free.
 
-\begin{proof}[Proof of Theorem~\ref{t:tree}]
+\begin{proof}[Proof of the explicit bounds in Theorem~\ref{t:tree}]
 For the lower bound take all $r$ generators in Proposition~\ref{p:ports}. The same random permutation experiment, by letting the tested radius increase along a subsequence, gives finite sofic models of $F_r$. Theorem~\ref{t:finite} gives the additional lower bound $n+1$.
 
 Write the positive generators as $a_1,\ldots,a_r$. At each vertex $v$, write $v_s=s^{-1}\cdot v$. For $i<r$ we want to recognize $v_{a_i}$ among the neighbors $v_s$ for $s=a_j^{\pm1}$ with $j\ge i$. Form an auxiliary Borel graph by joining $v_{a_i}$ to every other vertex in this list, for every $v$ and every $i<r$. Each center contributes
@@ -426,9 +439,719 @@ possibilities in total. A color-preserving isomorphism now preserves the first f
 
 The remaining graph consists of two-sided $a_r$-paths. On those paths apply the block construction of Proposition~\ref{p:extra} to the original letters $v(e)$ using $n+1$ symbols. The path has a root stabilizer of size two. The proof of that proposition recovers the positive direction and the old letters on every path, even if the letter sequence on the path is periodic. Indeed, the marked sets determine the oriented charts before any old letters are read. This use of the construction requires freeness of the path action, which holds here.
 
-All signed steps and all original letters have now been recovered. In charts at corresponding vertices the input names agree, so the vertices are equal. The palette has size at most $(2r^2-1)2^{r-1}r!(n+1)$. Stirling's formula in the two bounds gives the stated logarithmic estimate.
+All signed steps and all original letters have now been recovered. In charts at corresponding vertices the input names agree, so the vertices are equal. The palette has size at most $(2r^2-1)2^{r-1}r!(n+1)$. This proves the explicit estimates.
 \end{proof}
 
+
+\section{The cost of recovering Schreier decorations}\label{s:encoding}
+
+Let $G$ be a simple $d$-regular Borel graph, $d=2r$. A
+\emph{Schreier decoration} consists of $r$ Borel bijections
+$T_1,\dots,T_r$ of its vertex space such that the $2r$ neighbors of
+each $x$ are precisely the distinct vertices $T_i x,T_i^{-1}x$.
+There is no assumption on cycles. A vertex coloring \emph{recovers}
+the decoration if the colored graph determines every $T_i x$ by an
+isomorphism-invariant rule. Our rules have finite radius depending
+only on $d$.
+
+\begin{theorem}\label{t:compression}
+Every such decoration can be recovered from a Borel vertex coloring
+with a palette of size at most
+\[
+              \exp\left(\tfrac d2\log d-d+O(d^{19/20})\right).
+\]
+The implied constant is absolute.
+\end{theorem}
+
+Before proving this, consider a single step with $D$ remaining
+neighbors. Specifying the rank of $T_i x$ costs $\log D$.
+Once another vertex has claimed a target, that target disappears
+from every later list. A uniformly random position in a processing
+order suggests a cost close to
+\[
+                   \int_0^1\log(Dt)\,dt=\log D-1 .
+\]
+This is the random-order calculation in Radhakrishnan's entropy
+proof of Br\'egman's bound \cite{rad}. We need this saving in a
+uniform bound on the number of symbols
+at every vertex. An estimate in expectation leaves open the
+possibility of vertices whose lists are always long.
+
+We use a block of steps. A target chooses an order in each step
+from a small family of sequences of orders. If the position of
+its true claimant in the chosen order has mean at most $q$ on
+the unit scale, transmitting the sequence costs about
+$-\log q-1$ per step. For most adjacent sources the target is then
+on the list for at most a fraction $q+o(q)$ of the steps. This
+saves about $-\log q$ per step. The difference gives the desired
+unit saving. Two issues remain. A source can be exceptional for
+many of its targets, and the decoder needs to read the ranks before
+knowing the sizes of the lists. We store the extra information at
+the targets and approximate the list sizes by a separate coloring.
+
+\subsection{A code for simultaneous neighborhood averages}
+
+We use the following estimate in real inner product spaces.
+If $\|u\|\le1$ and unit ball vectors $v_1,\dots,v_s$ satisfy
+\[
+ |\langle v_i,v_j\rangle|\le\tau^2/2\quad(i\ne j),\qquad
+ \langle u,v_i\rangle\ge\tau>0,
+\]
+then $s\le2/\tau^2$. Indeed the squared norm of their sum is
+at least $s^2\tau^2$ and at most $s+s(s-1)\tau^2/2$.
+
+\begin{lemma}\label{l:mean}
+Let $H$ be a simple $D$-regular Borel graph with $D\ge2$.
+Suppose each vertex $y$ carries a Borel vector $u_y$ in the
+unit ball of an $M$-dimensional real inner product space. For
+$0<\eta<1/2$ a Borel vertex coloring permits recovery, at every
+$x$, of a vector within $\eta$ of
+\[
+                    b_x=D^{-1}\sum_{y\sim_H x}u_y .
+\]
+The number of bits per vertex is at most
+\[
+ O\left(\eta^{-6}\log(D/\eta)
+      +\frac{\eta^{-3}M}{D}\log(1/\eta)\right).
+\]
+The reader uses the colored graph within distance three.
+\end{lemma}
+
+\begin{proof}
+Fix a proper Borel coloring of $H^4$ with $O(D^4)$ colors
+\cite[Proposition~4.6]{kst} and include it in the message.
+These colors serve as addresses within any radius-two ball.
+Fix a net of the unit ball of mesh $\eta^2/256$, of size
+$(C/\eta)^{2M}$ or less for an absolute $C$, by a maximal
+packing and volume comparison.
+
+Process the address colors in order. At $x$ let $V$ be the set
+of net vectors already selected within distance two of $x$,
+including any selected so far at $x$ itself. Put
+\[
+       R=256\eta^{-2},\qquad
+       C_V=R\operatorname{conv}(\{0\}\cup V\cup(-V)).
+\]
+If $\operatorname{dist}(b_x,C_V)>\eta/2$, strict separation
+gives a unit vector $v$ with
+\[
+ \langle v,b_x\rangle>\eta/2+
+                 R\max_{w\in V}|\langle v,w\rangle|,
+\]
+where the empty maximum is zero. A nearest net point $v'$ satisfies
+\[
+  \langle v',b_x\rangle>\eta/3,\qquad
+  |\langle v',w\rangle|\le\eta^2/128\quad (w\in V).
+\]
+Select such a net vector at $x$ and repeat. We always take the first
+admissible vector in a fixed enumeration. Vertices of the same
+address color do not interfere. By the estimate preceding the
+lemma, at most $18\eta^{-2}$ vectors are selected at any vertex.
+
+Once the distance is at most $\eta/2$, a further error at most
+$\eta/2$ suffices. Any point of $C_V$ is $R$ times the expectation
+of a random vector supported on $\{0\}\cup V\cup(-V)$. An average
+of $s=\lceil 4R^2/\eta^2\rceil$ independent samples, multiplied
+by $R$, has mean squared error at most $R^2/s$. Write at $x$
+the first successful list of signed references to selected vectors
+or zero. A reference uses an address and a selection number at
+that address. This costs $O(\eta^{-6}\log(D/\eta))$ bits.
+
+It remains to store the vectors themselves. For each vector $v'$
+selected at $x$, more than $\eta D/6$ neighbors $y$ satisfy
+$\langle v',u_y\rangle\ge\eta/6$, by the lower bound on
+$\langle v',b_x\rangle$. Conversely, each $y$ has this property
+for at most $72\eta^{-2}$ selections made at its neighbors.
+Indeed, the corresponding vectors have pairwise absolute inner
+products at most $\eta^2/128$ because the selecting vertices
+have distance at most two. Apply the same estimate with $u_y$.
+
+Split the net index of $v'$ into $\lceil\eta D/6\rceil$ pieces
+of equal length, padding as necessary. Give them to that many
+qualifying neighbors in address order. Each stores the address
+of $x$, its selection number, the piece number and the piece.
+This proves the bit bound, including rounding and addresses.
+All steps use Borel finite choices. The reader can reassemble
+each referenced vector one step beyond its address.
+\end{proof}
+
+\subsection{Orders for the targets and priorities for the sources}
+
+In the remaining estimates $d$ is sufficiently large. Set
+\[
+ m=\lfloor d^{1/20}\rfloor,\qquad L=m^{17},\qquad
+ K=\lceil 5m\log m\rceil,\qquad q=m/K,\qquad \delta=1/K .
+\]
+Use the alphabet $[K]=\{1,\dots,K\}$. A cyclic order in the
+following lemma means a rank function
+$\sigma_h(a)=1+((a-1+h)\bmod K)$ for $0\le h<K$.
+
+\begin{lemma}\label{l:orders}
+There is a finite family $\mathcal P$ of length-$L$ sequences
+of these rank functions such that
+\[
+      \log|\mathcal P|\le L\big(-\log q-1+O(1/m)\big).
+\]
+For every word $(b_i)_{i=1}^L$ over $[K]$, some sequence in
+the family satisfies $\sum_i\sigma_{h_i}(b_i)\le m L$.
+\end{lemma}
+
+\begin{proof}
+For independently uniform shifts, the ranks of a fixed word
+are independent uniform elements of $[K]$. We count words of
+mean at most $m$. The geometric distribution
+$p_j=m^{-1}(1-1/m)^{j-1}$ for $j\ge1$ has mean $m$ and entropy
+\[
+                  \log m-(m-1)\log(1-1/m)
+                    =\log m+1+O(1/m).
+\]
+Move its tail above $K$ to the first symbol. The lost entropy
+is $O(m^{-5}\log m)$, by the geometric tail formula and
+$(1-1/m)^K\le m^{-5}$. Round the probabilities at $2,\dots,K$
+down to multiples of $1/L$, again adding the excess to the first
+symbol. This lowers the mean and changes the entropy by
+$O(K\log L/L)$, by the modulus of continuity of $-t\log t$.
+Stirling's formula applied to this type gives at least
+$\exp(L(\log m+1-O(1/m)))$ admissible words.
+Thus the success probability is at least
+$p=\exp(L(\log q+1-O(1/m)))$. Take
+$\lceil (L\log K+1)/p\rceil$ independent sequences.
+The probability of missing any of the $K^L$ words is less
+than one by the union bound.
+\end{proof}
+
+Give $G^2$ a proper Borel coloring $p$ with $d^2+1$ colors.
+We include it in the output. To each color $a$ assign a word
+$A_a\in[K]^L$. For arrays indexed by $1\le i\le L$, $1\le b\le K$
+use the inner product
+\[
+                  \langle U,V\rangle=L^{-1}\sum_{i,b}U_{ib}V_{ib}.
+\]
+The words can be chosen so that the centered indicators
+\[
+                 W_a(i,b)=\mathbf1_{\{A_a(i)=b\}}-1/K
+\]
+have pairwise absolute inner products at most
+$\delta^2/(2K)$. Indeed for independent uniform words each
+inner product is an average of $L$ independent centered
+Bernoulli variables. For such a summand $Z$,
+$\mathbb E\exp(tZ)\le\exp(t^2)$ for $|t|\le1$ by the
+power series. Exponential Markov bounds in both signs give
+failure probability at most $2\exp(-L/(16K^6))$ for each pair.
+A union bound suffices since $L/(K^6\log d)\to\infty$.
+Every $W_a$ has norm at most one.
+
+\subsection{One block of bijections}
+
+Take consecutive blocks of $L$ bijections while the graph $H$
+remaining at the start of a block has degree $D\ge m^{18}$.
+Each decoded bijection removes its edges in both directions.
+Within a block number the steps from $1$ to $L$, writing $T_i$
+for the corresponding bijection. Write $H_i$ for the graph
+remaining just before this step, so $H_1=H$.
+In each step call a vertex $x$ a source when specifying its image
+and a vertex $y$ a target when specifying its preimage. The same
+vertex has both roles.
+
+The priority of a source is the public symbol
+$a_i(x)=A_{p(x)}(i)$. For each target $y$ put
+$b_i(y)=a_i(T_i^{-1}y)$. Select the first sequence supplied
+by Lemma~\ref{l:orders} for $(b_i(y))$ and store its family
+index at $y$. Write $h_i(y)$ for its shifts and put
+\[
+ U_y(i,b)=
+   \mathbf1_{\{\sigma_{h_i(y)}(b)\le
+                     \sigma_{h_i(y)}(b_i(y))\}} .
+\]
+Thus $\|U_y\|\le\sqrt K$ and $(KL)^{-1}\sum_{i,b}U_y(i,b)\le q$.
+
+At step $i$, source $x$ has the list
+\[
+     \{y\sim_{H_i}x: U_y(i,a_i(x))=1\}.
+\]
+This list contains $T_i x$. Order it by increasing $h_i(y)$,
+breaking ties by $p(y)$. Write $j_i(x)$ for the one-based rank
+of $T_i x$.
+
+We explain why all these ranks suffice, even though $U_y$ itself
+is hidden. Process the classes of targets of common shift $h$
+in increasing order. Within a class process the sources in order
+of increasing $\sigma_h(a_i(x))$, simultaneously for equal ranks.
+At this turn the available neighbors in this class are exactly
+the members of the displayed list in the class. A target has
+already been taken precisely if its true claimant has strictly
+earlier priority in this order. If the current rank exceeds the
+number available, subtract that number and try the next class.
+Otherwise take the indicated available neighbor in $p$-order
+and finish this source. Induction on the classes and priorities
+proves the assertion. In particular the simultaneous choices
+are consistent, since on a valid code they are the true images
+under an injective map.
+
+\subsection{The lengths of the rank records}
+
+The following numbers use the larger graph $H$ fixed throughout
+this block:
+\[
+           f_i(x)=D^{-1}\sum_{y\sim_H x}U_y(i,a_i(x)).
+\]
+Hence $j_i(x)\le D f_i(x)$. For each $y$, flag the neighbors $x$
+in $H$ for which $\langle W_{p(x)},U_y\rangle>\delta$.
+There are at most $2K/\delta^2$ of them by the inner product
+estimate with $u=U_y/\sqrt K$, since the colors at the neighbors
+are distinct. At $y$ store their $p$-colors. If $e_x$ neighbors
+flag $x$, averaging first over steps for each unflagged neighbor
+gives
+\begin{equation}\label{eq:list-mean}
+         L^{-1}\sum_i f_i(x)\le q+\delta+e_x/D .
+\end{equation}
+
+Apply Lemma~\ref{l:mean} on $H$ to $U_y/\sqrt K$ with $M=LK$
+and $\eta=\delta^2/\sqrt K$. Rescale the decoded means, read
+the entries $(i,a_i(x))$ and clip them to $[0,1]$. The resulting
+estimates $\widetilde f_i(x)$ satisfy
+\[
+           L^{-1}\sum_i|f_i(x)-\widetilde f_i(x)|\le\delta^2
+\]
+by Cauchy--Schwarz. At each $x$ store the set of indices where
+$f_i(x)>\widetilde f_i(x)+\delta$. Its size is at most $\delta L$,
+so its logarithmic cost is at most $L h_2(\delta)+O(\log L)$.
+Use radix $D$ at these indices and
+$\min\{D,\lceil D(\widetilde f_i(x)+\delta)\rceil\}$ at the
+others. Every rank fits its radix, and the reader knows these
+radices before recovering any bijection of this block.
+
+By \eqref{eq:list-mean}, the mean of the radices is at most
+$D(q+5\delta)+e_x$. The arithmetic-geometric mean inequality
+bounds their product by
+\[
+       [D(q+5\delta)]^L
+                  \exp\left(\frac{L e_x}{D(q+5\delta)}\right).
+\]
+Represent the rank tuple by a single mixed-radix index.
+Keep $\lceil L\log_2(D(q+5\delta))\rceil$ bits at $x$ and
+reserve $\lceil L/(D(q+5\delta)\log 2)\rceil$ further bits
+for $x$ at each neighbor that flagged it. These places are
+ordered by the neighbors' $p$-colors and identified at the
+neighbor by the stored color of $x$. Pad unused positions.
+The number of bits per flag is bounded independently of $d$
+since $D\ge mL$ and $1/q=O(\log m)$.
+
+It remains to add the costs. The mean code and the flags together
+use
+\[
+ O\left(K^{15}\log d+
+         K^{17/2}(L/D)\log K+K^3\log d\right)=O(L/m)
+\]
+bits per vertex. Also $h_2(\delta)=O(1/m)$ and
+$\log(q+5\delta)=\log q+O(1/m)$.
+Combining the order index and the rank index, the logarithm
+of the palette size per block is therefore at most
+\[
+             L\big(\log D-\log q-1+\log(q+5\delta)+O(1/m)\big)
+              =L\big(\log D-1+O(1/m)\big).
+\]
+The degree decreases by $2L$ in a block, so replacing $\log D$
+by the logarithm of the current degree at each step costs
+$O(L/m)$ per block. Fewer than $m^{18}$ bijections remain at
+the end. For those we store the ordinary ranks in $p$-order
+at a total logarithmic cost $O(m^{18}\log d)$. Thus the total
+cost, including $p$, is at most
+\[
+ \sum_{j=1}^r\big(\log(2j)-1\big)+O(d^{19/20})
+       =\tfrac d2\log d-d+O(d^{19/20}).
+\]
+The encoder makes Borel choices among fixed finite possibilities.
+Each decoder stage uses already recovered data and finitely many
+local operations. Their number depends only on $d$, which proves
+the radius assertion. Ordinary ranks handle the bounded range of
+small degrees after adjusting the absolute constant. This proves
+Theorem~\ref{t:compression}.
+
+\subsection{A local encoding bound for perfect matchings}
+
+The same construction gives a counterpart to the regular case of
+Br\'egman's permanent bound \cite{bregman}. If a finite bipartite
+graph is $D$-regular with $N$ vertices on each side, that bound
+counts at most $(D!)^{N/D}$ perfect matchings. In the next
+statement the two sides are copies of a common Borel vertex
+space. The coloring is written on this space once, and the
+decoder is common to all instances of the given degree.
+
+\begin{corollary}\label{c:matching}
+Let $H$ be a simple $D$-regular Borel graph. A perfect matching
+between two copies of its vertex space using the edges of $H$
+is a Borel bijection $T$ with $Tx\sim_H x$. For
+$m=\lfloor D^{1/20}\rfloor$ and $L=m^{17}$, any ordered list
+of $L$ such bijections, with repetitions allowed, can be
+recovered locally from a single Borel vertex coloring with
+palette size $k$ satisfying
+\[
+       \frac{\log k}{L}
+        \le \frac{\log(D!)}D+O(D^{-1/20}).
+\]
+The first term is necessary for a uniform bound.
+\end{corollary}
+
+\begin{proof}
+Use one block above with $H_i=H$ at every step. The proof uses
+only the inclusion $H_i\subseteq H$ in the list estimate, and
+the decoding of one step uses only that its map is a bijection.
+The resulting bound is $\log D-1+O(1/m)$ per step, including
+the address colors. For necessity take $H=K_{D,D}$. There are
+$(D!)^{2L}$ lists on its $2D$ vertices. A fixed decoder must
+give them distinct colorings, so $k^{2D}\ge(D!)^{2L}$.
+\end{proof}
+
+\subsection{Odd degrees and the worst loss of labels}\label{s:odd}
+
+For $d=2r+s\ge3$ consider the free product of $F_r$ with
+$s$ copies of $\mathbf Z/2\mathbf Z$, with its standard
+generators and their inverses. Denote the corresponding free
+$n$-shift graph by $G_{r,s,n}$. Its components are the
+$d$-regular tree. The additional involutions do not alter the
+counting constant.
+
+\begin{proposition}\label{p:alltrees}
+For all $r,s$ as above,
+\[
+       \DB(G_{r,s,n})\ge n\,\frac{d!}{d^{d/2}}.
+\]
+If $s\le1$, then, uniformly for all $n\ge2$,
+\[
+     \log\frac{\DB(G_{r,s,n})}{n}
+        =\frac d2\log d-d+O(d^{19/20}).
+\]
+\end{proposition}
+
+\begin{proof}
+In the proof of Proposition~\ref{p:ports} take even $N$,
+$r$ independent permutations and $s$ independent uniform
+perfect matchings on the numbered vertices, using one
+matching for each involution. Every rooted isomorphism of a
+ball of the unmarked tree extends by matching the branches,
+so the compact inverse argument applies to all $d$ incidences.
+On exposing a new matching partner the partner is uniform
+among the remaining unmatched vertices other than the current
+vertex. Consequently every fixed ball fails its tree test
+with probability $O(1/N)$ as before. The successful count is
+now at least
+\[
+               \tfrac12(N!)^r ((N-1)!!)^s n^N .
+\]
+The description by sockets, bad vertices and colored neighborhoods
+is unchanged, including at incidences bearing involutive names.
+Stirling's formula gives
+\[
+ \frac1N\log\frac{(dN-1)!!}{(N!)^r ((N-1)!!)^s}
+               =\tfrac d2\log d+o(1),
+\]
+proving the lower bound.
+
+For $s=1$ first use a proper coloring of the square and store
+the rank of the unique involutive neighbor in that order.
+This costs $O(\log d)$ in the logarithm of the palette size.
+Remove the recovered matching. For $s=0$ start directly with
+the original graph. In either case apply
+Theorem~\ref{t:compression} to the $2r$ remaining steps and
+include the original letter at each vertex. A color-preserving
+isomorphism preserves every step and all letters, so equality
+of the names forces equality of the vertices. The difference
+between the two main terms at $d$ and $d-1$ is $O(\log d)$.
+The matching lower estimate follows from Stirling's formula.
+\end{proof}
+
+There is a universal interpretation of this estimate.
+For $d\ge3$, let $\mathcal C_d$ consist of simple $d$-regular
+Borel graphs with a prescribed Schreier decoration if $d$ is
+even, and with one further prescribed perfect matching in odd
+degree, so that the other edges carry a Schreier decoration.
+Write $\DB^{\rm lab}(G)$ for the distinguishing number when
+only automorphisms preserving the prescribed data are tested.
+For a given decoration, a recovery coloring means a coloring
+that determines the data by a local rule as in
+Theorem~\ref{t:compression}. Let $C_d$ be the least palette
+size for a single decoder, of some finite radius, that admits
+such a coloring for every member of $\mathcal C_d$.
+
+
+Write $R_d$ for the supremum of $\DB(G)/\DB^{\rm lab}(G)$
+over members of $\mathcal C_d$ with finite labeled distinguishing
+number, and $R_d^{\rm fin}$ for the same supremum restricted
+to finite graphs. Let $L_d$ be the number of Latin squares of
+order $d$ on a fixed alphabet.
+
+\begin{corollary}\label{c:universal}
+For every $d\ge3$,
+\[
+ \frac{d!}{d^{d/2}}
+ \ \le\ L_d^{1/(2d)}
+ \ \le\ R_d^{\rm fin}\ \le\ R_d\ \le\ C_d
+ \ \le\frac{d!}{d^{d/2}}\exp\big(O(d^{19/20})\big).
+\]
+Thus the $d$-th roots of all these quantities, divided by
+$\sqrt d$, tend to $\e^{-1}$.
+\end{corollary}
+
+\begin{proof}
+On a numbered $K_{d,d}$ the possible decorations correspond
+bijectively to Latin squares. Enter in cell $(u,v)$ the name
+at the left vertex $u$ of its edge to the right vertex $v$.
+At $v$ use the inverse name, fixing the involutive name in odd
+degree. To fill a square one symbol at a time, when the unfilled
+positions form a $j$-regular graph, the van der Waerden permanent
+bound \cite{eg,fal} gives at least $d!(j/d)^d$ choices of a
+perfect matching for the next symbol. Multiplication gives
+$L_d\ge (d!)^{2d}/d^{d^2}$.
+
+Let $A=\operatorname{Aut}(K_{d,d})$ act on the pairs consisting
+of such a decoration and an injective coloring from $n\ge2d$
+colors. The action is free. Take one component for each orbit,
+with the two data of a representative. The colors distinguish
+this finite graph with its labels. After erasure, a distinguishing
+$q$-coloring must give distinct free $A$-orbits on all components.
+There are at most $q^{2d}/|A|$ such orbits, whence
+\[
+            q^{2d}\ge L_d\,n(n-1)\cdots(n-2d+1).
+\]
+Letting $n$ increase proves the finite lower bound.
+
+Pairing a labeled distinguishing coloring with a recovery coloring
+gives $R_d\le C_d$. The decoder in Theorem~\ref{t:compression},
+preceded in odd degree by the matching record, proves the last
+inequality by Stirling's formula.
+\end{proof}
+
+\subsection{Local entropy at the counting bound}\label{s:localentropy}
+
+Suppose the lower bound in Proposition~\ref{p:alltrees} is an
+integer. Attaining it would force the output on the tree to have
+a specific law once the names of the steps are removed. For
+example, a distinguishing Borel three-coloring of the binary
+free shift of $F_2$ would give a factor-of-iid Schreier
+decoration of the four-regular tree, a problem considered
+by Bencs, Hru\v{s}kov\'a and T\'oth \cite[p.~2]{bht}.
+
+Identify the tree $T$ with the Cayley graph in that proposition.
+Take a uniform product input $X$ and, independently, a uniform
+root-preserving tree automorphism $U$. The latter means that
+the restriction to each ball is uniform on its group of rooted
+automorphisms. Let $c$ be a finite Borel distinguishing coloring
+and set $Z=U\widehat c(X)$.
+
+\begin{theorem}\label{t:localentropy}
+For every nonempty finite set $F$ of vertices of $T$,
+\[
+  \frac{H(Z|_F)}{|F|}
+     \ge \log n+\log(d!)-\frac d2\log d .
+\]
+If the palette has size $n\,d!/d^{d/2}$, then $Z$ has the
+uniform product law. In this case there is an
+$\operatorname{Aut}(T)$-equivariant Borel isomorphism on
+invariant conull sets between this product process and the
+pair consisting of the randomly transported generator names
+and an independent uniform $n$-letter process on $T$.
+\end{theorem}
+
+\begin{proof}
+Use the random experiment in Proposition~\ref{p:alltrees}.
+Write $P$ for the permutations, matchings and input letters,
+$J$ for the numbered multigraph after erasure, and $B$ for the
+vector of finite-table colors. Choose the inverse window and
+table as in Proposition~\ref{p:ports}, with expected error
+fraction $\rho\le 2\delta+o(1)$. Enlarge the tested window
+to contain a ball covering $F$ and take the table accurate
+enough that the probability of any color error on this ball
+in the infinite experiment is at most $\delta$.
+The bad-vertex records from that proof give
+\[
+ H(P\mid J,B)\le N\big(h_2(\rho)+\rho\log(nd!)\big).
+\]
+Given $J$, choose uniformly a pairing of numbered sockets
+that realizes it. The expected number of vertices incident
+to loops or multiple edges is $O(1)$ by the fixed-radius tree
+test. Permuting the sockets elsewhere gives the conditional
+entropy of the pairing given $J$ a lower bound of
+$(N-O(1))\log(d!)$. Hence
+\[
+ H(J)\le\log((dN-1)!!)-(N-O(1))\log(d!).
+\]
+Since $H(P)=r\log(N!)+s\log((N-1)!!)+N\log n$, we obtain
+\[
+ \frac{H(B\mid J)}N\ge
+ \log n+\log(d!)-\tfrac d2\log d
+      -h_2(\rho)-\rho\log(nd!)-o(1).
+\]
+
+Independently of $B$ given $J$, map the covering ball into $J$
+by choosing a uniform root and random local bijections of
+incidences. At the root use a uniform bijection. At each
+subsequent vertex fix the return incidence and choose a uniform
+bijection on the others, counting loops by their two incidences.
+Call the map $\phi$ and write $W=(B_{\phi(v)})_{v\in F}$.
+For each fixed $v$ the image $\phi(v)$ is uniform conditional
+on $J$, since a uniform directed incidence stays uniform under
+a random nonbacktracking step. The probability that two images
+in $F$ coincide is $O(1/N)$ by the same tree test.
+
+Expand $H(W\mid J,\phi)$ in increasing order of the image
+vertices, ignoring repeats. At each distinct index $j$ the
+conditional entropy, for fixed $J$ and $\phi$, is at least
+that of $B_j$ given all earlier coordinates under the law for
+this $J$. This uses conditional independence of $\phi$ and $B$.
+Restoring repeated terms costs $O(1/N)$ in expectation since
+$F$ and the palette are fixed. Averaging the chain rule gives
+\[
+             H(W)\ge\frac{|F|}N H(B\mid J)-O(1/N).
+\]
+On a successful tree test including the table windows the
+random chart is uniform relative to the original generator
+names, and the input letters are independent and uniform.
+Thus the law of $W$ is within $\delta+o(1)$ in total variation
+of that of $Z|_F$. Let $N$ tend to infinity and then $\delta$
+to zero. This proves the entropy bound, hence also the product
+law in the equality case.
+
+For the isomorphism, on the free part the map
+$(u,x)\mapsto u\widehat c(x)$ is Borel and injective by
+\eqref{eq:cz}. It has a Borel inverse on its image. The pair
+in the statement is the standard edge labeling transported
+by $u$, together with $ux$. The transported labeling determines
+$u$ uniquely by following names from the root. Its accompanying
+letters are independent of it since product measure is invariant
+under every coordinate permutation. Finally any tree automorphism
+$g$ gives a decomposition $gu=u'L_h$ with $u'$ fixing the root
+and $L_h$ a left translation. Left translation preserves the
+standard names and the name map commutes with translations.
+Thus the correspondence between the colored tree and the pair
+is equivariant, and its domain and range are invariant.
+\end{proof}
+
+In particular, if two copies of the same free shift graph are
+kept disjoint, their union requires strictly more than
+$n\,d!/d^{d/2}$ colors. Equality would give two disjoint Borel
+images of full product measure. An intersection would give
+a rooted color-preserving isomorphism across the copies.
+
+\begin{proof}[Proof of the asymptotic formula in Theorem~\ref{t:tree}]
+Apply Proposition~\ref{p:alltrees} with $s=0$ and $d=2r$.
+\end{proof}
+
+\section{All Borel distinguishing numbers on a fixed regular forest}
+\label{s:spectrum}
+
+The shift graph remembers different placements of the same letters
+in a system with named steps. We now pass to rooted isomorphism
+classes after forgetting the steps. The answer changes even though
+the underlying abstract forest can stay fixed.
+
+For $d\ge2$ let $\mathcal T_d$ be the disjoint union of $\cont$
+copies of the infinite $d$-regular tree. A Borel realization means
+a Borel graph isomorphic to this abstract graph.
+
+\begin{theorem}\label{t:spectrum}
+For each $d\ge2$ the possible Borel distinguishing numbers of
+Borel realizations of $\mathcal T_d$ are exactly
+\[
+                   2,3,4,\ldots,\aleph_0.
+\]
+The ordinary distinguishing number is always two. For each finite
+$k\ge2$ there is a realization $B_{d,k}$ with $\DB(B_{d,k})=k$
+such that the disjoint union of any standard Borel family of
+at least two identical copies has Borel distinguishing number $k+1$.
+\end{theorem}
+
+\begin{proof}
+Fix $k\ge2$. Consider the $d$-regular tree with vertex colors
+$0,\ldots,k-1$. Require the colored tree to be rigid, and require
+every positive integer to occur as the size of a finite component
+of the subgraph induced by color $0$. Both properties hold almost
+surely for independent uniform colors.
+
+For the second property, prescribe a path of the desired size
+in color $0$ and color $1$ on its external neighbors, and use
+infinitely many disjoint trials. For rigidity when $d\ge3$,
+two disjoint rooted branches cut off by edges almost surely
+have different colored types. Indeed the counts of color $0$
+on their $j$-th levels are independent binomials on $(d-1)^j$
+trials, and the largest atom tends to zero by Stirling's formula.
+There are only countably many pairs of branches. If an automorphism
+moves $u$ to $v$, at least one of the $d-1$ branches at $u$
+off the path to $v$ maps to a branch at $v$ off this path.
+These are disjoint. For $d=2$ each nonidentity translation
+or reflection imposes infinitely many disjoint equalities,
+and the group of these symmetries is countable.
+
+Let $B_{d,k}$ be the graph on rooted colored isomorphism classes
+of these trees, with adjacency given by moving the root one step.
+This is the finite-alphabet version of the rooted model for the
+Bernoulli graphing \cite{hls,bsv}. Here we use its Borel structure.
+For clarity, realize the tree as the Cayley graph of the free
+product of $d$ involutions. On the compact space of all colorings,
+equality of rooted colored types is equivalent to equality of the
+types of the rooted balls of every radius, by the finite branching
+lemma. The rooted type map to a product of finite spaces is
+continuous with compact image. Rigidity says that no two distinct
+vertices have the same rooted type. Failure is a countable union
+of closed conditions on the original colorings, so its image
+under the rooted type map is Borel. Existence of any prescribed
+finite zero component is a countable union of clopen conditions,
+again with Borel image. These properties are invariant under
+rooted isomorphism. Adjacency on all types is a finite union
+of compact images obtained by rerooting at a named neighbor.
+Restriction to the stated types gives the required Borel graph.
+
+Each component is a copy of the tree by rigidity. The natural
+color of the root distinguishes the graph. In fact a colored
+isomorphism taking one vertex to another identifies their rooted
+types, which are the vertices themselves. There are continuum
+many components. The rooted type law is nonatomic since even
+the sequence of counts on disjoint levels has no atoms, by
+independence and a uniform bound below one on the largest
+atom. One can also see the cardinality directly by recursively
+taking two disjoint positive-measure compact subsets of small
+diameter inside each positive-measure compact subset of the
+type space. This gives continuum many vertices and each
+component is countable.
+
+Now let $c$ be any Borel distinguishing coloring with $l<\infty$
+colors. Pull it back to the original uniform shift by taking
+the rooted type at the identity. The domain of this pullback
+is an invariant conull Borel set. Its name map is injective
+there. Indeed, equality of the output names at all coordinates
+gives a colored isomorphism in the root charts of the two
+components, and hence identifies the rooted types at every
+coordinate. The original root colors then agree everywhere.
+The group is sofic by the random matching construction of
+Proposition~\ref{p:alltrees}, which works also for two
+involutions. Lemma~\ref{l:entropy} applies unchanged to an
+invariant conull Borel domain, by extending the coloring
+arbitrarily on its null complement when making finite-window
+approximations. Thus $l\ge k$, with uniform product output
+law if $l=k$.
+
+On a disjoint union of two copies a distinguishing $k$-coloring
+would yield two disjoint Borel images of the name maps, both
+of full uniform product measure. The images are Borel by
+Lusin--Souslin, and meeting would identify roots in the two
+different copies. This proves the strict lower bound for any
+larger family as well.
+
+Conversely inject the parameter space of the family into the
+subsets of the positive integers by a Borel map. In the copy
+with parameter set $A$, replace $0$ by a fresh symbol on
+precisely the finite zero components of sizes in $A$. This is
+a Borel rule. Replacing the fresh symbol by $0$ recovers the
+old coloring. The sizes of components in the fresh symbol
+recover $A$ on every tree. Thus $k+1$ colors suffice.
+
+The countable disjoint union over $k=2,3,\ldots$ has no
+finite distinguishing Borel coloring. Proposition~\ref{p:local}
+gives the countable upper bound for every realization, and
+the realization $B_{d,2}$ gives the ordinary upper bound of
+two for the abstract forest. One color fails because the tree
+has nontrivial automorphisms.
+\end{proof}
 
 \section{Four generating sets on one group}\label{s:mark}
 
@@ -497,10 +1220,18 @@ The continuum example already has diameter two. For each of the other three mark
 
 
 \section*{Acknowledgment}
-I proposed looking for open problems in mathematical logic and asked how far a solution could go beyond the first example. Astra, an AI assistant from OpenAI, selected the questions of Bilge and Kaya, developed the constructions and proofs, checked the literature, wrote the manuscript and prepared the finite checks accompanying it. Those checks concern finite instances. The proofs of the infinite statements are given above. The model belonged to the GPT-6 family.
+I proposed looking for open problems in mathematical logic and asked how far a solution could go beyond the first example. I later requested a fresh investigation of earlier papers with the aim of strengthening their main results. Astra, an AI assistant from OpenAI, selected the questions of Bilge and Kaya, developed the constructions and proofs, checked the literature, wrote the manuscript and prepared the finite checks accompanying it. For this revision Astra developed the block encoding, the local entropy bound and the results on regular forests. The accompanying checks concern finite instances. The proofs of the infinite statements are given above. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{99}
 \raggedright
+\bibitem{bsv} A. Backhausz, B. Szegedy and B. Vir\'ag,
+\href{https://arxiv.org/abs/1305.6784}{Ramanujan graphings and correlation decay in local algorithms},
+Random Structures Algorithms \textbf{47} (2015), 424--435.
+
+\bibitem{bht} F. Bencs, A. Hru\v{s}kov\'a and L. M. T\'oth,
+\href{https://ir.cwi.nl/pub/34919/34919pdf}{Factor-of-iid balanced orientation of non-amenable graphs},
+European J. Combin. \textbf{115} (2024), 103784.
+
 \bibitem{bk} O. Bilge and B. Kaya,
 \href{https://arxiv.org/abs/2508.08201v3}{Borel distinguishing number},
 arXiv:2508.08201v3 (2025), especially \href{https://arxiv.org/pdf/2508.08201v3\#page=10}{\S6, p.~10}.
@@ -509,9 +1240,25 @@ arXiv:2508.08201v3 (2025), especially \href{https://arxiv.org/pdf/2508.08201v3\#
 \href{https://arxiv.org/abs/0804.3582}{Measure conjugacy invariants for actions of countable sofic groups},
 \emph{J. Amer. Math. Soc.} \textbf{23} (2010), 217--245.
 
+\bibitem{bregman} L. M. Br\'egman,
+Some properties of nonnegative matrices and their permanents,
+Soviet Math. Dokl. \textbf{14} (1973), 945--949.
+
 \bibitem{cz} J. Chen and J. Zou,
 \href{https://arxiv.org/abs/2609.15003v1}{The Borel distinguishing number of Schreier graphs},
 arXiv:2609.15003v1 (2026).
+
+\bibitem{eg} G. P. Egorychev,
+\href{https://doi.org/10.1007/BF00968054}{Proof of the van der Waerden conjecture for permanents},
+Siberian Math. J. \textbf{22} (1981), 854--859.
+
+\bibitem{fal} D. I. Falikman,
+\href{https://www.mathnet.ru/eng/mzm6253}{Proof of the van der Waerden conjecture regarding the permanent of a doubly stochastic matrix},
+Math. Notes \textbf{29} (1981), 475--479.
+
+\bibitem{hls} H. Hatami, L. Lov\'asz and B. Szegedy,
+\href{https://arxiv.org/abs/1205.4356}{Limits of local-global convergent graph sequences},
+arXiv:1205.4356v2 (2013).
 
 \bibitem{cber} A. S. Kechris,
 \href{https://pma.caltech.edu/documents/5921/CBER.pdf}{The theory of countable Borel equivalence relations},
@@ -520,5 +1267,9 @@ Cambridge University Press, 2024.
 \bibitem{kst} A. S. Kechris, S. Solecki and S. Todorcevic,
 \href{https://doi.org/10.1006/aima.1998.1771}{Borel chromatic numbers},
 \emph{Adv. Math.} \textbf{141} (1999), 1--44.
+
+\bibitem{rad} J. Radhakrishnan,
+\href{https://www.sciencedirect.com/science/article/pii/S0097316596927272}{An entropy proof of Bregman's theorem},
+J. Combin. Theory Ser. A \textbf{77} (1997), 161--164.
 \end{thebibliography}
 \end{document}

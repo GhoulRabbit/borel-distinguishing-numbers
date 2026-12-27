@@ -1,41 +1,26 @@
 # Borel distinguishing numbers and the cost of forgetting edge labels
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 14 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0, 27 December 2026
 
-[Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/borel-distinguishing-numbers/) · [TeX source](paper.tex)
+[Read the PDF](paper.pdf) · [TeX source](paper.tex) · [First edition](https://github.com/GhoulRabbit/borel-distinguishing-numbers/tree/v1.0) · [Previous revision](https://github.com/GhoulRabbit/borel-distinguishing-numbers/tree/394cb6601a93c5e597be7f106e6cd10d58551e31) · [Checksums](SHA256SUMS)
 
-## Finite and Borel distinguishing numbers
+The logarithmic price of forgetting the generators in the free n-shift of rank r is r log(2r) − 2r + O(r^(19/20)), uniformly in n. We also give the full Borel distinguishing spectrum for regular forests.
 
-Can a Borel graph have finite distinguishing number and uncountable Borel distinguishing number?
+## Results and verification
 
-Yes. Theorem 1.1 answers the missing-case problem of Onur Bilge and Burak Kaya, Section 6, page 10. The locally countable Fσ graph has D = 2 and D_B = 2^ℵ₀. All components are isomorphic, vertex-transitive and of diameter two. They are the classes of eventual equality. Every countable Baire measurable labeling admits a nonidentity symmetry, yet for each Borel probability measure two Borel colors suffice on an invariant conull set. For locally finite graphs, countable D implies countable D_B.
+The finite-to-uncountable separation answers the missing case in [Bilge and Kaya, Section 6](https://arxiv.org/pdf/2508.08201v3#page=10). [Chen and Zou](https://arxiv.org/abs/2609.15003) proved finiteness for all finite generating sets and alphabets. This revision determines the first two logarithmic terms in the standard free-group case and gives a local encoding theorem, a necessary condition at the sharp counting bound and the full spectrum on a regular forest. The exact value for the standard binary shift on the free group of rank two remains open.
 
-What is the Borel distinguishing number of a free shift graph? On a single countable group (the free product of the countable Boolean group and the free group of countably infinite rank), four markings give n, n+1, ℵ₀ and the continuum for the same free n-shift, each with D = 2. The four markings may all be chosen with component diameter two.
+Run `python check_encoding.py` and `python verify.py` with assertions enabled. The outputs are archived in [finite-checks.txt](finite-checks.txt) and [verification.txt](verification.txt). These tests check finite instances of the constructions and estimates. The proofs of the infinite statements are in the paper.
 
-For any countably infinite sofic group with finite Cayley root stabilizer, the answer is n for a trivial stabilizer and n+1 otherwise. For the standard rank-r free group with d = 2r and r ≥ 2, the lower bound is max(n+1, ceil(n d! / d^(d/2))) and the upper bound is (2r²−1) 2^(r−1) r! (n+1). In particular, log(D_B/n) = r log r + O(r) uniformly over n ≥ 2. The exact value for the two-generator free group is open.
 
-## 普通区分数与 Borel 区分数
+Compile paper.tex with XeLaTeX until references stabilize, using Times New Roman and TeX Gyre Termes Math. The Acknowledgment describes my research choices and the contributions of Astra, an AI assistant from OpenAI.
 
-是否存在普通区分数有限而 Borel 区分数不可数的图？
+## Problem and version links
 
-存在。Bilge 与 Kaya 第 6 节提出的缺口可由普通区分数为 2、Borel 区分数为连续统的局部可数 Fσ 图实现。连通关系为最终相等，分量两两同构、顶点传递、直径为 2。给定任意 Borel 概率测度，在一个不变的满测度集上两种 Borel 颜色就够。对于同一个可数群的自由 n 元移位，四组生成元可分别给出 n、n+1、可数无穷和连续统四个值。标准二生成元自由群的界为 ⌈3n/2⌉ 到 28(n+1)，精确值仍开放。
+[Bilge and Kaya, Section 6](https://arxiv.org/pdf/2508.08201v3#page=10) · [Paper page](https://ghoulrabbit.github.io/borel-distinguishing-numbers/) · [Version 2.0](https://github.com/GhoulRabbit/borel-distinguishing-numbers/tree/v2.0) · [Citation](CITATION.cff)
 
-## Relation to earlier work
+Can a Borel graph have finite distinguishing number and uncountable Borel distinguishing number? What happens to a shift graph when its generator labels are erased? We construct a locally countable Fσ graph with D = 2 and Borel distinguishing number continuum. For a countably infinite sofic group with finite root stabilizer the free n-shift has Borel distinguishing number n or n+1 according as the stabilizer is trivial or nontrivial. For the standard free group of rank r the number is n exp(r log(2r) − 2r + O(r^(19/20))). The proof gives a local decoder for arbitrary prescribed Schreier decorations of 2r-regular Borel graphs. For every d ≥ 2, the abstract forest of continuum many d-regular trees admits precisely the values 2, 3, …, ℵ₀ across its Borel realizations.
 
-Bilge and Kaya isolated the missing separation and asked for the Borel distinguishing numbers of shift graphs. Chen and Zou proved finiteness for finite generating sets over finite alphabets, an amenable lower bound, and the exact answer for standard grids. We use their rooted name criterion. Our finite-model estimate counts the directional information erased when passing from permutations to an undirected graph.
+普通区分数只有 2 的图，要求染色为博雷尔映射后，能否需要不可数种颜色？构造的图恰好需要连续统多种。对标准自由群的自由移位图，忘掉边的方向与生成元名称后，所需颜色相对于原字母表的倍数取对数，前两项是 r log(2r) − 2r。对每个 d ≥ 2，同一片由连续统多棵 d 正则树组成的抽象森林，改变博雷尔实现，区分数可以取遍 2 到可数无穷的每个值。
 
-[Bilge–Kaya §6](https://arxiv.org/pdf/2508.08201v3#page=10) · [Chen–Zou, Theorems 1.2–1.4](https://arxiv.org/pdf/2609.15003v1#page=2) · [Chen–Zou, Proposition 3.1](https://arxiv.org/pdf/2609.15003v1#page=4) · [Bowen on sofic entropy](https://arxiv.org/abs/0804.3582) · [Kechris–Solecki–Todorcevic](https://doi.org/10.1006/aima.1998.1771)
-
-## Verification and scope
-
-The script tests top-level recovery on six binary pairs, cylinder flips and the shift embedding, normal forms and triangle counts for a finite marking, exact socket multiplicities on four vertices, and rank decoding for ranks 2 through 12. The infinite statements and Borel arguments are proved in the paper. No Lean verification is claimed.
-
-Run `python verify.py` with Python 3.10 or later with its standard library. [Verification code](verify.py) · [Recorded output](verification.txt). To build the paper, run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
-
-I set the research goal. Astra, an AI assistant from OpenAI, selected the questions, developed the constructions and proofs, checked sources and wrote the manuscript and finite tests. This is a research preprint.
-
-PDF SHA-256 `3d8ab9d9451665c34159613ee6a9b3794bbe7c5d0f91317566ff594c1e79b0be`.
-
-## Citation
-
-Zirun Nie. Borel distinguishing numbers and the cost of forgetting edge labels. Preprint, version 1.0, 14 December 2026. https://ghoulrabbit.github.io/borel-distinguishing-numbers/
+Zirun Nie. Borel distinguishing numbers and the cost of forgetting edge labels. Preprint, version 2.0, 27 December 2026. https://github.com/GhoulRabbit/borel-distinguishing-numbers/tree/v2.0

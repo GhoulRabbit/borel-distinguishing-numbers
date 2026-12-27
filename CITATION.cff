@@ -1,11 +1,22 @@
 cff-version: 1.2.0
-message: "Please cite this preprint."
-type: generic
+message: "Please cite the preprint using the preferred citation."
+type: software
 title: "Borel distinguishing numbers and the cost of forgetting edge labels"
 authors:
   - family-names: Nie
     given-names: Zirun
-version: "1.0"
-date-released: "2026-12-14"
-url: "https://ghoulrabbit.github.io/borel-distinguishing-numbers/"
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "2.0"
+date-released: "2026-12-27"
 repository-code: "https://github.com/GhoulRabbit/borel-distinguishing-numbers"
+url: "https://ghoulrabbit.github.io/borel-distinguishing-numbers/"
+preferred-citation:
+  type: report
+  title: "Borel distinguishing numbers and the cost of forgetting edge labels"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "2.0"
+  url: "https://github.com/GhoulRabbit/borel-distinguishing-numbers/tree/v2.0"
